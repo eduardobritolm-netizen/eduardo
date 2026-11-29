@@ -1,0 +1,74 @@
+{
+  "fonte": "SAJ — exportação do acervo processual da PGE-AM",
+  "total_registros": 187004,
+  "procuradores_distintos": 107,
+  "novos_por_ano": [
+    {
+      "ano": 2023,
+      "processos": 23800,
+      "aproximado": true
+    },
+    {
+      "ano": 2024,
+      "processos": 26900,
+      "aproximado": true
+    },
+    {
+      "ano": 2025,
+      "processos": 25200,
+      "aproximado": true
+    }
+  ],
+  "grupos": [
+    {
+      "nome": "Ações ordinárias",
+      "processos": 136881
+    },
+    {
+      "nome": "Execução Fiscal — CDAs tributárias",
+      "processos": 23601
+    },
+    {
+      "nome": "Mandado de Segurança",
+      "processos": 13011
+    },
+    {
+      "nome": "Execução",
+      "processos": 3656
+    },
+    {
+      "nome": "Ações constitucionais",
+      "processos": 2795
+    },
+    {
+      "nome": "Execução Fiscal — não tributárias",
+      "processos": 2507
+    },
+    {
+      "nome": "Recursos",
+      "processos": 1866
+    },
+    {
+      "nome": "Cautelar",
+      "processos": 1457
+    },
+    {
+      "nome": "Precatórios",
+      "processos": 831
+    },
+    {
+      "nome": "Incidentes",
+      "processos": 393
+    }
+  ],
+  "grupos_informados": 10,
+  "grupos_reportados": 11,
+  "diferenca_nao_discriminada": 6,
+  "data_base": null,
+  "observacoes": [
+    "O arquivo exportado é um recorte do acervo: os gráficos do SAJ indicam universo aproximado de 225 mil processos.",
+    "Os valores anuais são aproximados, conforme resumo da extração.",
+    "A relação recebida informa 11 grupos, mas discrimina apenas 10; há diferença de 6 registros entre o total exportado e a soma dos grupos listados.",
+    "Dados nominais, partes, advogados, identificadores processuais, valores individualizados e distribuição nominal por procurador foram excluídos desta publicação."
+  ]
+}
