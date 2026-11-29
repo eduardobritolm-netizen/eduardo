@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acervo SAJ — PGE-AM</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<style>
+:root{--navy:#14273F;--blue:#118DFF;--gold:#E66C37;--ink:#252423;--mut:#605E5C;--line:#E1DFDD}
+*{box-sizing:border-box}body{margin:0;background:#EAEAEA;color:var(--ink);font:13px/1.45 "Segoe UI",system-ui,Arial,sans-serif}
+.topnav{background:var(--navy);color:white;display:flex;align-items:center;gap:18px;padding:8px 18px;flex-wrap:wrap}.topnav a{color:#dce5ef;text-decoration:none;padding:5px 8px}.topnav a:hover,.topnav a[aria-current=page]{color:#fff;border-bottom:3px solid #F2C811}
+.wrap{max-width:1280px;margin:14px auto;background:white;padding:0 14px 18px;box-shadow:0 1px 3px #0002}
+.hero{margin:0 -14px 12px;background:#1F3A5F;color:white;padding:14px 18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.hero h1{margin:0;font-size:21px}.hero p{margin:4px 0 0;opacity:.85}.hero small{opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}.card{border:1px solid var(--line);padding:12px;min-width:0;background:#fff}.kpi{grid-column:span 4;text-align:center;min-height:102px;display:flex;flex-direction:column;justify-content:center}.kpi strong{font-size:30px;font-weight:350;font-variant-numeric:tabular-nums}.kpi span{color:var(--mut)}.kpi.accent strong{color:var(--gold)}
+.half{grid-column:span 6}.full{grid-column:1/-1}.card h2{font-size:14px;margin:0 0 8px}.chart{min-height:180px}.barrow{display:grid;grid-template-columns:minmax(130px,38%) 1fr 78px;gap:8px;align-items:center;margin:9px 0}.barlabel{overflow-wrap:anywhere}.track{height:12px;background:#f0efed;border-radius:2px;overflow:hidden}.fill{height:100%;background:#2878bd}.value{text-align:right;font-variant-numeric:tabular-nums}.yearbars{display:flex;align-items:end;gap:20px;height:190px;padding:12px 12px 25px;border-bottom:1px solid var(--line)}.year{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}.year .bar{width:min(70px,65%);background:#2878bd;min-height:3px}.year b{font-weight:600}.year small{color:var(--mut)}
+.note{font-size:11px;color:var(--mut);line-height:1.5}.notice{background:#fff8e8;border-left:3px solid #d59b22;padding:10px 12px;margin-top:10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.actions a{color:#174d80}.foot{border-top:1px solid var(--line);margin-top:12px;padding-top:9px;color:var(--mut);font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:7px;border-bottom:1px solid #eee}th{font-weight:600}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.half{grid-column:1/-1}.kpi{grid-column:span 6}}@media(max-width:520px){.kpi{grid-column:1/-1}.barrow{grid-template-columns:1fr 70px}.track{grid-column:1/-1;grid-row:2}.value{grid-column:2;grid-row:1}}
+</style></head><body>
+<header class="topnav"><a href="index.html">Painel de Dados</a><a href="processual.html">Judicialização — DataJud</a><a href="saj.html" aria-current="page">Acervo SAJ</a></header>
+<main class="wrap">
+<section class="hero"><div><h1>Acervo processual da PGE-AM — SAJ</h1><p>Visão agregada do acervo administrado pela Procuradoria</p></div><small id="source">Fonte: exportação SAJ · data-base não informada</small></section>
+<div class="grid">
+<div class="card kpi accent"><strong id="total">—</strong><span>Registros no arquivo exportado</span></div>
+<div class="card kpi"><strong id="groups">—</strong><span>Grupos de distribuição discriminados</span></div>
+<div class="card kpi"><strong id="procs">—</strong><span>Procuradores distintos no arquivo</span></div>
+<section class="card half"><h2>Acervo por grupo de distribuição</h2><div id="groupChart" class="chart" aria-label="Gráfico de processos por grupo"></div><p class="note">Contagens conforme resumo da extração. A lista recebida discrimina 10 dos 11 grupos reportados.</p></section>
+<section class="card half"><h2>Novos processos por ano de distribuição</h2><div id="yearChart" class="yearbars" aria-label="Gráfico anual"></div><p class="note">Valores aproximados informados no resumo da exportação; não representam atualização automática.</p></section>
+<section class="card full"><h2>Detalhamento dos grupos informados</h2><div style="overflow:auto"><table><thead><tr><th>Grupo de distribuição</th><th>Processos</th><th>Participação no total exportado</th></tr></thead><tbody id="groupTable"></tbody></table></div></section>
+<section class="card full"><h2>Como interpretar os dados em conjunto com o DataJud</h2><p>O SAJ representa o acervo interno exportado pela PGE-AM. O DataJud representa registros processuais disponibilizados pelo CNJ para o tribunal e o recorte consultado. As bases têm universos, critérios de extração e datas de referência diferentes; por isso, seus totais não devem ser somados nem tratados como equivalentes.</p><p>Use o DataJud para observar o comportamento do Judiciário e a distribuição por classes/assuntos. Use o SAJ para compreender a composição do acervo efetivamente gerido pela PGE, os grupos internos e a evolução das novas distribuições.</p></section>
+<section class="card full"><h2>Limitações, qualidade e proteção de dados</h2><div id="notes"></div><div class="notice"><strong>Transparência metodológica:</strong> esta página publica somente indicadores agregados. Não são exibidos nomes de partes, advogados, números de processos, valores individualizados ou ranking nominal de procuradores.</div></section>
+</div>
+<footer class="foot">PGE-AM · Painel de Dados · Acervo SAJ e DataJud são fontes complementares, não intercambiáveis.</footer>
+</main>
+<script>
+const fmt=n=>Number(n||0).toLocaleString('pt-BR');
+fetch('data/saj.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('Não foi possível carregar os dados do SAJ.');return r.json()}).then(d=>{
+document.getElementById('total').textContent=fmt(d.total_registros);
+document.getElementById('groups').textContent=fmt(d.grupos_informados)+' / '+fmt(d.grupos_reportados);
+document.getElementById('procs').textContent=fmt(d.procuradores_distintos);
+document.getElementById('source').textContent=d.fonte+' · data-base não informada';
+const max=Math.max(...d.grupos.map(x=>x.processos));
+document.getElementById('groupChart').innerHTML=d.grupos.slice().sort((a,b)=>b.processos-a.processos).map(x=>'<div class="barrow"><div class="barlabel">'+x.nome+'</div><div class="track"><div class="fill" style="width:'+(x.processos/max*100)+'%"></div></div><div class="value">'+fmt(x.processos)+'</div></div>').join('');
+const ymax=Math.max(...d.novos_por_ano.map(x=>x.processos));
+document.getElementById('yearChart').innerHTML=d.novos_por_ano.map(x=>'<div class="year"><b>'+fmt(x.processos)+'</b><div class="bar" style="height:'+(x.processos/ymax*125)+'px"></div><small>'+x.ano+(x.aproximado?'*':'')+'</small></div>').join('');
+document.getElementById('groupTable').innerHTML=d.grupos.slice().sort((a,b)=>b.processos-a.processos).map(x=>'<tr><td>'+x.nome+'</td><td>'+fmt(x.processos)+'</td><td>'+((x.processos/d.total_registros)*100).toFixed(2).replace('.',',')+'%</td></tr>').join('');
+document.getElementById('notes').innerHTML='<ul>'+d.observacoes.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="note">A soma dos grupos discriminados é '+fmt(d.grupos.reduce((s,x)=>s+x.processos,0))+'; a diferença para o total do arquivo é '+fmt(d.diferenca_nao_discriminada)+'. Os dados serão refinados quando o arquivo integral estiver disponível para conferência.</p>';
+}).catch(e=>{document.querySelector('.grid').innerHTML='<div class="card full">'+e.message+'</div>'});
+</script></body></html>
