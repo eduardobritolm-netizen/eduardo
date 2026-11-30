@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legislação, Atos Normativos e Pareceres — PGE-AM</title>
+<meta name="description" content="Central de consulta da legislação estadual, atos normativos da PGE-AM e pareceres jurídicos públicos.">
+<link rel="stylesheet" href="assets/redesign.css">
+<style>
+:root{--navy:#14273F;--blue:#174d80;--gold:#F2C811;--ink:#252423;--mut:#605E5C;--line:#E1DFDD;--bg:#EAEAEA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "Segoe UI",system-ui,Arial,sans-serif}
+.topnav{background:#14273F;color:#fff;display:flex;align-items:center;gap:20px;padding:0 18px;flex-wrap:wrap}.topnav .brand{color:#fff;font-weight:600;text-decoration:none;padding:10px 0;font-size:14px;display:flex;align-items:center;gap:10px}.topnav .brand img{height:30px;background:#fff;padding:5px 8px;border-radius:5px}.topnav nav{display:flex;flex-wrap:wrap}.topnav nav a{color:#C8D3E0;text-decoration:none;font-size:13px;padding:11px 10px;border-bottom:3px solid transparent}.topnav nav a.on,.topnav nav a:hover{color:#fff;border-bottom-color:#F2C811}
+.canvas{padding:14px;display:flex;justify-content:center}.page{width:100%;max-width:1400px;background:white;box-shadow:0 1px 3px #0002;padding:0 14px 16px}
+.hero{margin:0 -14px 12px;background:#1F3A5F;color:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.hero h1{font-size:21px;margin:0}.hero p{margin:4px 0 0;opacity:.86}.hero .meta{text-align:right;font-size:11px;opacity:.85}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.metric,.panel{border:1px solid var(--line);background:#fff;padding:12px;min-width:0}.metric{text-align:center}.metric strong{display:block;font-size:27px;font-weight:350;font-variant-numeric:tabular-nums}.metric span{font-size:11px;color:var(--mut)}.metric.total strong{color:#174d80}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tools a{display:inline-block;padding:8px 12px;border:1px solid #b9c5d2;border-radius:3px;text-decoration:none;color:#174d80;background:#f7f9fb;font-weight:600}.tools a.primary{background:#174d80;color:#fff;border-color:#174d80}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}.panel h2{font-size:14px;margin:0 0 8px}.portal{padding:0;overflow:hidden}.portal-head{padding:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.portal-head p{margin:0;color:var(--mut);font-size:11px}.portal iframe{display:block;width:100%;height:1050px;border:0;background:#fff}
+.side{display:grid;gap:10px}.linklist{list-style:none;margin:0;padding:0}.linklist li{padding:8px 0;border-bottom:1px solid #eee}.linklist a{color:#174d80;text-decoration:none;font-weight:600}.linklist small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+.pareceres{border-left:3px solid #d6a500;background:#fffaf0}.pareceres p{margin:6px 0}.tag{display:inline-block;font-size:10px;font-weight:700;color:#765600;background:#fff0c2;padding:3px 6px;border-radius:2px}
+.notice{background:#f4f6f8;border:1px solid #dce2e8;padding:10px;margin-top:10px;color:#485464;font-size:11px}.footer{font-size:11px;color:var(--mut);padding:12px 0 2px;border-top:1px solid var(--line);margin-top:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.portal iframe{height:1000px}}
+@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:23px}.hero .meta{text-align:left}.portal iframe{height:1100px}}
+</style>
+</head>
+<body>
+<header class="topnav"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="PGE-AM"><span>Painel de Dados</span></a><nav>
+<a href="index.html" data-n="index">Início</a><a href="processual.html" data-n="processual">Judicialização do Estado</a><a href="saj.html" data-n="saj">Acervo SAJ</a><a href="legislacao.html" data-n="legislacao" class="on">Legislação e Pareceres</a><a href="ouvidoria.html" data-n="ouvidoria">Ouvidoria e Acesso à Informação</a><a href="gestao.html" data-n="gestao">Gestão Administrativa e Planejamento</a><a href="contratacoes.html" data-n="contratacoes">Contratações</a><a href="api.html" data-n="api">Dados abertos (API)</a></nav></header>
+<main class="canvas"><div class="page">
+<section class="hero"><div><h1>Legislação, Atos Normativos e Pareceres</h1><p>Central de consulta jurídica e inteligência normativa da PGE-AM</p></div><div class="meta">Base legislativa integrada<br>Fonte: Portal da Legislação PGE-AM</div></section>
+<section class="metrics" aria-label="Indicadores das fontes legislativas">
+<div class="metric total"><strong id="total">36.342</strong><span>Registros nas três fontes</span></div>
+<div class="metric"><strong id="sapl">14.999</strong><span>SAPL / ALEAM</span></div>
+<div class="metric"><strong id="legisla">8.240</strong><span>Legisla.AM</span></div>
+<div class="metric"><strong id="doe">13.103</strong><span>Diário Oficial</span></div>
+</section>
+<div class="tools"><a class="primary" href="https://eduardobritolm-netizen.github.io/legislacao-pge/" target="_blank" rel="noopener">Abrir Portal da Legislação completo ↗</a><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#pge" target="_blank" rel="noopener">Normas de interesse da PGE</a><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#alertas" target="_blank" rel="noopener">Alertas legislativos</a><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#relacionamentos" target="_blank" rel="noopener">Alterações e relacionamentos</a></div>
+<div class="layout">
+<section class="panel portal"><div class="portal-head"><div><h2>Pesquisa legislativa integrada</h2><p>Pesquisa, filtros por tipo/ano/situação, texto compilado e links às publicações oficiais.</p></div><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/" target="_blank" rel="noopener">Abrir em nova janela ↗</a></div><iframe title="Portal da Legislação PGE-AM" src="https://eduardobritolm-netizen.github.io/legislacao-pge/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
+<aside class="side">
+<section class="panel"><h2>Atos normativos da PGE-AM</h2><p>As Portarias, Resoluções e Instruções Normativas cadastradas no Portal da Legislação podem ser consultadas pelos filtros de tipo e ano.</p><ul class="linklist"><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-P" target="_blank" rel="noopener">Portarias PGE</a><small>Atos de gestão, designação e organização administrativa.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-R" target="_blank" rel="noopener">Resoluções PGE</a><small>Atos normativos e deliberações institucionais.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-IN" target="_blank" rel="noopener">Instruções Normativas PGE</a><small>Orientações gerais e disciplina de procedimentos.</small></li></ul></section>
+<section class="panel"><h2>Inteligência legislativa</h2><ul class="linklist"><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#alertas" target="_blank" rel="noopener">Novas publicações</a><small>Monitoramento de atos recém-identificados.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#pge" target="_blank" rel="noopener">Normas de interesse da PGE</a><small>Triagem temática de normas relevantes à atuação institucional.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#relacionamentos" target="_blank" rel="noopener">Relações legislativas</a><small>Alterações, revogações e referências normativas.</small></li></ul></section>
+<section class="panel pareceres"><span class="tag">MÓDULO A INTEGRAR</span><h2 style="margin-top:8px">Pareceres jurídicos</h2><p>A base legislativa fornecida não contém um catálogo próprio de pareceres. Esta área fica reservada à integração do acervo de pareceres, com pesquisa por número, data, assunto, unidade responsável e palavras-chave.</p><p><b>Critério de publicação:</b> disponibilizar apenas documentos autorizados para consulta, com tratamento de informações pessoais, sigilosas e protegidas.</p></section>
+<section class="panel"><h2>Metodologia e situação jurídica</h2><p class="note">A classificação de vigência deve ser lida conforme a evidência e a data de conferência registradas no Portal da Legislação. Ausência de anotação de revogação não equivale, por si só, à confirmação de vigência.</p><p class="note">Os totais representam registros informados por cada fonte e podem conter sobreposição entre bases.</p><p id="atualizado" class="note">Situação das fontes: carregando…</p></section>
+</aside></div>
+<div class="notice">O conteúdo legislativo é carregado do Portal da Legislação PGE-AM, que permanece como fonte principal de cadastro e atualização. Esta página funciona como área integrada de acesso no Painel de Dados, sem criar uma segunda base divergente.</div>
+<footer class="footer">PGE-AM · Coordenadoria de Transparência e Ouvidoria · Consulta informativa. A publicação oficial e a análise jurídica do caso concreto prevalecem.</footer>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const p='legislacao';document.querySelectorAll('.topnav nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===p))});
+fetch('https://eduardobritolm-netizen.github.io/legislacao-pge/dados/status.json?v='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(s=>{
+const f=s.fontes||{};const a=f['SAPL/ALEAM']||{},b=f['Legisla.AM']||{},c=f['Diário Oficial']||{};
+document.getElementById('sapl').textContent=Number(a.registros||0).toLocaleString('pt-BR');
+document.getElementById('legisla').textContent=Number(b.registros||0).toLocaleString('pt-BR');
+document.getElementById('doe').textContent=Number(c.registros||0).toLocaleString('pt-BR');
+document.getElementById('total').textContent=[a.registros,b.registros,c.registros].reduce((n,x)=>n+Number(x||0),0).toLocaleString('pt-BR');
+document.getElementById('atualizado').textContent='Última validação das fontes: '+new Date(s.gerado_em).toLocaleString('pt-BR')+' · '+(s.situacao==='ok'?'sem alertas estruturais':'com alertas de integridade');
+}).catch(()=>{document.getElementById('atualizado').textContent='Não foi possível atualizar os indicadores agora. A consulta ao portal legislativo continua disponível.'});
+</script>
+</body></html>
