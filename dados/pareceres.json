@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "descricao": "Base de pareceres jurídicos da PGE-AM. Inserir somente metadados e documentos com autorização de publicação.",
+  "atualizado_em": null,
+  "fonte_acervo": null,
+  "situacao": "aguardando_identificacao_do_acervo",
+  "politica_acesso": {
+    "publico": "Pode aparecer na pesquisa e ter inteiro teor disponibilizado quando url_publica estiver preenchida.",
+    "restrito": "Não deve ser exibido no catálogo público.",
+    "pendente": "Aguardando análise e autorização de publicação."
+  },
+  "campos_obrigatorios": [
+    "numero",
+    "ano",
+    "ementa",
+    "materia",
+    "unidade",
+    "acesso"
+  ],
+  "registros": []
+}
