@@ -16,6 +16,16 @@
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}.panel h2{font-size:14px;margin:0 0 8px}.portal{padding:0;overflow:hidden}.portal-head{padding:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.portal-head p{margin:0;color:var(--mut);font-size:11px}.portal iframe{display:block;width:100%;height:1050px;border:0;background:#fff}
 .side{display:grid;gap:10px}.linklist{list-style:none;margin:0;padding:0}.linklist li{padding:8px 0;border-bottom:1px solid #eee}.linklist a{color:#174d80;text-decoration:none;font-weight:600}.linklist small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
 .pareceres{border-left:3px solid #d6a500;background:#fffaf0}.pareceres p{margin:6px 0}.tag{display:inline-block;font-size:10px;font-weight:700;color:#765600;background:#fff0c2;padding:3px 6px;border-radius:2px}
+.parecer-search{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0}
+.parecer-search input,.parecer-search select{width:100%;min-width:0;padding:9px 10px;border:1px solid #cbd2da;border-radius:3px;background:#fff;color:#252423;font:inherit}
+.parecer-results{display:grid;gap:8px;margin-top:10px}
+.parecer-item{border:1px solid #e1dfdd;border-radius:3px;padding:11px;background:#fff}
+.parecer-item h3{font-size:13px;margin:0 0 5px;color:#174d80}
+.parecer-item p{margin:4px 0;color:#4b5563}
+.parecer-meta{font-size:10px;color:#687386}
+.parecer-empty{padding:16px;border:1px dashed #cbd2da;background:#f8fafc;color:#526071;text-align:center}
+.parecer-count{font-size:11px;color:#605e5c;margin:8px 0}
+@media(max-width:650px){.parecer-search{grid-template-columns:1fr}}
 .notice{background:#f4f6f8;border:1px solid #dce2e8;padding:10px;margin-top:10px;color:#485464;font-size:11px}.footer{font-size:11px;color:var(--mut);padding:12px 0 2px;border-top:1px solid var(--line);margin-top:14px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.portal iframe{height:1000px}}
 @media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:23px}.hero .meta{text-align:left}.portal iframe{height:1100px}}
@@ -38,7 +48,22 @@
 <aside class="side">
 <section class="panel"><h2>Atos normativos da PGE-AM</h2><p>As Portarias, Resoluções e Instruções Normativas cadastradas no Portal da Legislação podem ser consultadas pelos filtros de tipo e ano.</p><ul class="linklist"><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-P" target="_blank" rel="noopener">Portarias PGE</a><small>Atos de gestão, designação e organização administrativa.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-R" target="_blank" rel="noopener">Resoluções PGE</a><small>Atos normativos e deliberações institucionais.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-IN" target="_blank" rel="noopener">Instruções Normativas PGE</a><small>Orientações gerais e disciplina de procedimentos.</small></li></ul></section>
 <section class="panel"><h2>Inteligência legislativa</h2><ul class="linklist"><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#alertas" target="_blank" rel="noopener">Novas publicações</a><small>Monitoramento de atos recém-identificados.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#pge" target="_blank" rel="noopener">Normas de interesse da PGE</a><small>Triagem temática de normas relevantes à atuação institucional.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#relacionamentos" target="_blank" rel="noopener">Relações legislativas</a><small>Alterações, revogações e referências normativas.</small></li></ul></section>
-<section class="panel pareceres"><span class="tag">MÓDULO A INTEGRAR</span><h2 style="margin-top:8px">Pareceres jurídicos</h2><p>A base legislativa fornecida não contém um catálogo próprio de pareceres. Esta área fica reservada à integração do acervo de pareceres, com pesquisa por número, data, assunto, unidade responsável e palavras-chave.</p><p><b>Critério de publicação:</b> disponibilizar apenas documentos autorizados para consulta, com tratamento de informações pessoais, sigilosas e protegidas.</p></section>
+<section class="panel">
+<h2>Pareceres jurídicos e entendimentos institucionais</h2>
+<p>Catálogo de consulta do acervo jurídico da PGE-AM. A pesquisa considera apenas registros cadastrados e documentos liberados para visualização.</p>
+<div class="parecer-search">
+<input id="parecer-q" type="search" placeholder="Pesquisar número, ementa, assunto ou palavra-chave..." aria-label="Pesquisar pareceres">
+<select id="parecer-ano" aria-label="Filtrar por ano"><option value="">Todos os anos</option></select>
+<select id="parecer-materia" aria-label="Filtrar por matéria"><option value="">Todas as matérias</option></select>
+</div>
+<div class="parecer-search" style="grid-template-columns:1fr 1fr">
+<select id="parecer-unidade" aria-label="Filtrar por unidade responsável"><option value="">Todas as unidades</option></select>
+<select id="parecer-acesso" aria-label="Filtrar por situação de publicação"><option value="">Todos os registros</option><option value="publico">Disponíveis para consulta</option></select>
+</div>
+<div id="parecer-count" class="parecer-count">Carregando catálogo...</div>
+<div id="parecer-results" class="parecer-results"><div class="parecer-empty">Carregando registros do acervo...</div></div>
+<p class="notice"><b>Proteção da informação:</b> somente documentos com autorização de publicação serão exibidos. Registros restritos ou pendentes não terão seu inteiro teor disponibilizado.</p>
+</section>
 <section class="panel"><h2>Metodologia e situação jurídica</h2><p class="note">A classificação de vigência deve ser lida conforme a evidência e a data de conferência registradas no Portal da Legislação. Ausência de anotação de revogação não equivale, por si só, à confirmação de vigência.</p><p class="note">Os totais representam registros informados por cada fonte e podem conter sobreposição entre bases.</p><p id="atualizado" class="note">Situação das fontes: carregando…</p></section>
 </aside></div>
 <div class="notice">O conteúdo legislativo é carregado do Portal da Legislação PGE-AM, que permanece como fonte principal de cadastro e atualização. Esta página funciona como área integrada de acesso no Painel de Dados, sem criar uma segunda base divergente.</div>
@@ -54,5 +79,27 @@ document.getElementById('doe').textContent=Number(c.registros||0).toLocaleString
 document.getElementById('total').textContent=[a.registros,b.registros,c.registros].reduce((n,x)=>n+Number(x||0),0).toLocaleString('pt-BR');
 document.getElementById('atualizado').textContent='Última validação das fontes: '+new Date(s.gerado_em).toLocaleString('pt-BR')+' · '+(s.situacao==='ok'?'sem alertas estruturais':'com alertas de integridade');
 }).catch(()=>{document.getElementById('atualizado').textContent='Não foi possível atualizar os indicadores agora. A consulta ao portal legislativo continua disponível.'});
+
+let pareceres=[];
+const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fillFilter(id,values){const el=document.getElementById(id);[...new Set(values.filter(Boolean).map(String))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)});}
+function renderPareceres(){
+ const q=norm(document.getElementById('parecer-q').value),ano=document.getElementById('parecer-ano').value,materia=document.getElementById('parecer-materia').value,unidade=document.getElementById('parecer-unidade').value,acesso=document.getElementById('parecer-acesso').value;
+ const filtered=pareceres.filter(p=>{
+  const searchable=norm([p.numero,p.ano,p.data,p.materia,p.unidade,p.ementa,...(p.palavras_chave||[])].join(' '));
+  return (!q||searchable.includes(q))&&(!ano||String(p.ano)===ano)&&(!materia||p.materia===materia)&&(!unidade||p.unidade===unidade)&&(!acesso||p.acesso==='publico');
+ });
+ document.getElementById('parecer-count').textContent=filtered.length+' registro(s) encontrado(s)';
+ const target=document.getElementById('parecer-results');
+ if(!filtered.length){target.innerHTML='<div class="parecer-empty">'+(pareceres.length?'Nenhum parecer corresponde aos filtros selecionados.':'O catálogo está preparado, mas ainda não recebeu o acervo de pareceres. A inclusão dos documentos depende da identificação da fonte institucional e da autorização de publicação.')+'</div>';return;}
+ target.innerHTML=filtered.map(p=>'<article class="parecer-item"><h3>'+esc(p.numero?'Parecer '+p.numero+'/'+p.ano:'Parecer — '+p.ano)+'</h3><div class="parecer-meta">'+[p.data,p.materia,p.unidade].filter(Boolean).map(esc).join(' · ')+'</div><p>'+esc(p.ementa||'Ementa não cadastrada.')+'</p><div class="parecer-meta">'+(p.palavras_chave||[]).map(esc).join(' · ')+'</div>'+(p.url_publica?'<p><a href="'+esc(p.url_publica)+'" target="_blank" rel="noopener">Consultar inteiro teor ↗</a></p>':'')+'</article>').join('');
+}
+fetch('dados/pareceres.json?v='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+ pareceres=(data.registros||[]).filter(p=>p.acesso==='publico');
+ fillFilter('parecer-ano',pareceres.map(p=>p.ano));fillFilter('parecer-materia',pareceres.map(p=>p.materia));fillFilter('parecer-unidade',pareceres.map(p=>p.unidade));
+ renderPareceres();
+}).catch(()=>{document.getElementById('parecer-count').textContent='Catálogo indisponível';document.getElementById('parecer-results').innerHTML='<div class="parecer-empty">Não foi possível carregar a base de pareceres. A consulta legislativa permanece disponível.</div>';});
+['parecer-q','parecer-ano','parecer-materia','parecer-unidade','parecer-acesso'].forEach(id=>document.getElementById(id).addEventListener(id==='parecer-q'?'input':'change',renderPareceres));
 </script>
 </body></html>
