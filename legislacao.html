@@ -48,21 +48,16 @@
 <aside class="side">
 <section class="panel"><h2>Atos normativos da PGE-AM</h2><p>As Portarias, Resoluções e Instruções Normativas cadastradas no Portal da Legislação podem ser consultadas pelos filtros de tipo e ano.</p><ul class="linklist"><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-P" target="_blank" rel="noopener">Portarias PGE</a><small>Atos de gestão, designação e organização administrativa.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-R" target="_blank" rel="noopener">Resoluções PGE</a><small>Atos normativos e deliberações institucionais.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#tipo-IN" target="_blank" rel="noopener">Instruções Normativas PGE</a><small>Orientações gerais e disciplina de procedimentos.</small></li></ul></section>
 <section class="panel"><h2>Inteligência legislativa</h2><ul class="linklist"><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#alertas" target="_blank" rel="noopener">Novas publicações</a><small>Monitoramento de atos recém-identificados.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#pge" target="_blank" rel="noopener">Normas de interesse da PGE</a><small>Triagem temática de normas relevantes à atuação institucional.</small></li><li><a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#relacionamentos" target="_blank" rel="noopener">Relações legislativas</a><small>Alterações, revogações e referências normativas.</small></li></ul></section>
-<section class="panel">
-<h2>Pareceres jurídicos e entendimentos institucionais</h2>
-<p>Catálogo de consulta do acervo jurídico da PGE-AM. A pesquisa considera apenas registros cadastrados e documentos liberados para visualização.</p>
-<div class="parecer-search">
-<input id="parecer-q" type="search" placeholder="Pesquisar número, ementa, assunto ou palavra-chave..." aria-label="Pesquisar pareceres">
-<select id="parecer-ano" aria-label="Filtrar por ano"><option value="">Todos os anos</option></select>
-<select id="parecer-materia" aria-label="Filtrar por matéria"><option value="">Todas as matérias</option></select>
+<section class="panel pareceres">
+<span class="tag">ACERVO AINDA NÃO INTEGRADO</span>
+<h2 style="margin-top:8px">Pareceres jurídicos</h2>
+<p>Esta área está reservada à consulta dos pareceres jurídicos da PGE-AM. Até o momento, o Portal da Legislação disponibiliza as bases normativas do SAPL/ALEAM, Legisla.AM e Diário Oficial, mas não apresenta um catálogo estruturado de pareceres.</p>
+<p><b>Consulta disponível:</b> utilize a pesquisa legislativa integrada para localizar leis, decretos, portarias, resoluções e demais atos normativos relacionados aos entendimentos jurídicos.</p>
+<p><b>Inteiro teor:</b> os documentos de pareceres serão exibidos nesta área quando houver conteúdo disponível e autorização institucional para publicação.</p>
+<div class="tools" style="margin-bottom:0">
+<a class="primary" href="https://eduardobritolm-netizen.github.io/legislacao-pge/" target="_blank" rel="noopener">Consultar legislação e atos normativos ↗</a>
+<a href="https://eduardobritolm-netizen.github.io/legislacao-pge/#pge" target="_blank" rel="noopener">Normas de interesse da PGE ↗</a>
 </div>
-<div class="parecer-search" style="grid-template-columns:1fr 1fr">
-<select id="parecer-unidade" aria-label="Filtrar por unidade responsável"><option value="">Todas as unidades</option></select>
-<select id="parecer-acesso" aria-label="Filtrar por situação de publicação"><option value="">Todos os registros</option><option value="publico">Disponíveis para consulta</option></select>
-</div>
-<div id="parecer-count" class="parecer-count">Carregando catálogo...</div>
-<div id="parecer-results" class="parecer-results"><div class="parecer-empty">Carregando registros do acervo...</div></div>
-<p class="notice"><b>Proteção da informação:</b> somente documentos com autorização de publicação serão exibidos. Registros restritos ou pendentes não terão seu inteiro teor disponibilizado.</p>
 </section>
 <section class="panel"><h2>Metodologia e situação jurídica</h2><p class="note">A classificação de vigência deve ser lida conforme a evidência e a data de conferência registradas no Portal da Legislação. Ausência de anotação de revogação não equivale, por si só, à confirmação de vigência.</p><p class="note">Os totais representam registros informados por cada fonte e podem conter sobreposição entre bases.</p><p id="atualizado" class="note">Situação das fontes: carregando…</p></section>
 </aside></div>
@@ -80,26 +75,5 @@ document.getElementById('total').textContent=[a.registros,b.registros,c.registro
 document.getElementById('atualizado').textContent='Última validação das fontes: '+new Date(s.gerado_em).toLocaleString('pt-BR')+' · '+(s.situacao==='ok'?'sem alertas estruturais':'com alertas de integridade');
 }).catch(()=>{document.getElementById('atualizado').textContent='Não foi possível atualizar os indicadores agora. A consulta ao portal legislativo continua disponível.'});
 
-let pareceres=[];
-const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fillFilter(id,values){const el=document.getElementById(id);[...new Set(values.filter(Boolean).map(String))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)});}
-function renderPareceres(){
- const q=norm(document.getElementById('parecer-q').value),ano=document.getElementById('parecer-ano').value,materia=document.getElementById('parecer-materia').value,unidade=document.getElementById('parecer-unidade').value,acesso=document.getElementById('parecer-acesso').value;
- const filtered=pareceres.filter(p=>{
-  const searchable=norm([p.numero,p.ano,p.data,p.materia,p.unidade,p.ementa,...(p.palavras_chave||[])].join(' '));
-  return (!q||searchable.includes(q))&&(!ano||String(p.ano)===ano)&&(!materia||p.materia===materia)&&(!unidade||p.unidade===unidade)&&(!acesso||p.acesso==='publico');
- });
- document.getElementById('parecer-count').textContent=filtered.length+' registro(s) encontrado(s)';
- const target=document.getElementById('parecer-results');
- if(!filtered.length){target.innerHTML='<div class="parecer-empty">'+(pareceres.length?'Nenhum parecer corresponde aos filtros selecionados.':'O catálogo está preparado, mas ainda não recebeu o acervo de pareceres. A inclusão dos documentos depende da identificação da fonte institucional e da autorização de publicação.')+'</div>';return;}
- target.innerHTML=filtered.map(p=>'<article class="parecer-item"><h3>'+esc(p.numero?'Parecer '+p.numero+'/'+p.ano:'Parecer — '+p.ano)+'</h3><div class="parecer-meta">'+[p.data,p.materia,p.unidade].filter(Boolean).map(esc).join(' · ')+'</div><p>'+esc(p.ementa||'Ementa não cadastrada.')+'</p><div class="parecer-meta">'+(p.palavras_chave||[]).map(esc).join(' · ')+'</div>'+(p.url_publica?'<p><a href="'+esc(p.url_publica)+'" target="_blank" rel="noopener">Consultar inteiro teor ↗</a></p>':'')+'</article>').join('');
-}
-fetch('dados/pareceres.json?v='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
- pareceres=(data.registros||[]).filter(p=>p.acesso==='publico');
- fillFilter('parecer-ano',pareceres.map(p=>p.ano));fillFilter('parecer-materia',pareceres.map(p=>p.materia));fillFilter('parecer-unidade',pareceres.map(p=>p.unidade));
- renderPareceres();
-}).catch(()=>{document.getElementById('parecer-count').textContent='Catálogo indisponível';document.getElementById('parecer-results').innerHTML='<div class="parecer-empty">Não foi possível carregar a base de pareceres. A consulta legislativa permanece disponível.</div>';});
-['parecer-q','parecer-ano','parecer-materia','parecer-unidade','parecer-acesso'].forEach(id=>document.getElementById(id).addEventListener(id==='parecer-q'?'input':'change',renderPareceres));
 </script>
 </body></html>
