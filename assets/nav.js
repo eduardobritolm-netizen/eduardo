@@ -12,6 +12,7 @@
     transparencia:'M4 20V9m5 11V4m5 16v-7m5 7V11',
     gestao:'M4 20V9m5 11V4m5 16v-7m5 7V11',
     contratacoes:'M8 4h6l4 4v12H6V6a2 2 0 0 1 2-2zM9 13h6M9 17h6',
+    comprometimento:'M4 19V5m0 14h16M7 15l4-5 3 3 5-7',
     despesas:'M3 3v18h18M7 14l3-4 3 3 5-7',
     precos:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
     precedentes:'M7 3h7l4 4v14H7zM10 8h5M10 12h5M10 16h3',
