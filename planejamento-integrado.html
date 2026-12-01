@@ -68,8 +68,8 @@
   <label>Crescimento anual de outras despesas (%)<input id="cres-outros" type="number" min="-20" max="40" step="0.5" value="4"></label>
   <label>Horizonte (anos)<input id="horizonte" type="number" min="1" max="5" step="1" value="4"></label>
  </div>
- <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Exercício</th><th>Folha estimada*</th><th>Outras despesas correntes estimadas**</th><th>Total indicativo</th></tr></thead><tbody id="proj-body"></tbody></table></div>
- <p class="note">* Annualização da média de remuneração bruta observada em 2026, com crescimento informado. ** Base anualizada das demais despesas correntes pagas, excluída a rubrica de pessoal e encargos. A tabela é cenário de sensibilidade, não dotação aprovada nem previsão oficial.</p>
+ <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Exercício</th><th>Pessoal e encargos estimados*</th><th>Outras despesas correntes estimadas**</th><th>Total indicativo</th></tr></thead><tbody id="proj-body"></tbody></table></div>
+ <p class="note">* Annualização da média de remuneração bruta observada em 2026, com crescimento informado. ** Base anualizada das demais despesas pagas, excluído o grupo de pessoal e encargos. A tabela é cenário de sensibilidade, não dotação aprovada nem previsão oficial.</p>
 </div>
 <h2>4. Vinculação ao PPA 2024–2027</h2>
 <div class="twocol">
@@ -113,7 +113,7 @@ function project(){
  let months=(D.serie_mensal||[]).length||10;
  let baseOutros=outros/months*12;
  let rows='';
- for(let i=0;i<h;i++){let y=2026+i,folha=media*12*Math.pow(1+gf/100,i),out=baseOutros*Math.pow(1+go/100,i);rows+='<tr><td>'+y+'</td><td>'+brl(folha)+'</td><td>'+brl(out)+'</td><td><strong>'+brl(folha+out)+'</strong></td></tr>'}
+ for(let i=0;i<h;i++){let y=2026+i,folha=basePessoal*Math.pow(1+gf/100,i),out=baseOutros*Math.pow(1+go/100,i);rows+='<tr><td>'+y+'</td><td>'+brl(folha)+'</td><td>'+brl(out)+'</td><td><strong>'+brl(folha+out)+'</strong></td></tr>'}
  el('proj-body').innerHTML=rows;
 }
 Promise.all([fetch('data/despesas.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('despesas');return r.json()}),fetch('data/transparencia.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('folha');return r.json()}),fetch('data/estagiarios.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('bolsas');return r.json()}),fetch('api/contratos.csv?v='+Date.now()).then(r=>{if(!r.ok)throw Error('contratos');return r.text()})]).then(([d,t,e,c])=>{
@@ -132,7 +132,7 @@ Promise.all([fetch('data/despesas.json?v='+Date.now()).then(r=>{if(!r.ok)throw E
  el('qtd-servidores').textContent=Number((T.folha||[]).slice(-1)[0]?.[1]||0).toLocaleString('pt-BR');
  el('media-folha').textContent=brl(ftotal/(folha.length||1));
  el('folha-info').textContent='Remuneração bruta acumulada informada: '+brl(ftotal)+'. Líquido acumulado no período: '+brl(folha.reduce((s,r)=>s+Number(r[3]||0),0))+'. Série disponível de janeiro a outubro de 2026; a folha mensal mais recente é '+T.folha_ref+'.';
- el('bolsa-detalhe').innerHTML='<div class="barrow"><span>Estagiários · '+Number(mes[1]||0)+' pessoas</span><span></span><span class="amt">'+brl(mes[4])+'</span></div><div class="barrow"><span>Residentes · '+Number(mes[3]||0)+' pessoas</span><span></span><span class="amt">'+brl(mes[5])+'</span></div><div class="note">Total de '+(Number(mes[1]||0)+Number(mes[3]||0))+' bolsistas no mês de '+mes[1]+' · '+mes[0]+'.</div>';
+ el('bolsa-detalhe').innerHTML='<div class="barrow"><span>Estagiários · '+Number(mes[2]||0)+' pessoas</span><span></span><span class="amt">'+brl(mes[4])+'</span></div><div class="barrow"><span>Residentes · '+Number(mes[3]||0)+' pessoas</span><span></span><span class="amt">'+brl(mes[5])+'</span></div><div class="note">Total de '+(Number(mes[2]||0)+Number(mes[3]||0))+' bolsistas no mês de '+mes[1]+' · '+mes[0]+'.</div>';
  let stages=[['Dotação autorizada',D.totais.vaautorizado],['Empenhado',D.totais.vaempenhado],['Liquidado',D.totais.valiquidado],['Pago',D.totais.vapago]];
  barRows('exec-bars',stages,aut);
  el('saldo-nota').textContent='Diferença entre dotação autorizada e pago: '+brl(aut-total)+'. Não equivale a saldo livre: é necessário descontar empenhos, compromissos e demais vinculações.';
