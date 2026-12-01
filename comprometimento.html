@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprometimento orçamentário — PGE-AM</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<style>
+.cp{max-width:1100px;margin:0 auto;padding:0 4px 30px}
+.cp .ctl{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;padding:14px;background:#fff;border:1px solid var(--pge-line);border-radius:14px}
+.cp .ctl label{display:flex;flex-direction:column;font-size:11px;color:var(--pge-muted);gap:5px;font-weight:700;min-width:145px}
+.cp select,.cp input[type=number]{font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--pge-line);border-radius:8px;background:#fff;color:var(--pge-ink);min-height:38px}
+.cp .ctl .chk{flex-direction:row;align-items:center;gap:7px;color:var(--pge-ink);font-weight:600;font-size:12px;min-width:auto;padding-top:20px}
+.cp .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.cp .kp .card{padding:16px 18px}
+.cp .kp .n{font-size:clamp(21px,2.4vw,29px);font-weight:750;color:var(--pge-ink);overflow-wrap:anywhere}
+.cp .kp .l{font-size:12px;color:var(--pge-muted)}
+.cp .tw{overflow:auto;background:#fff;border:1px solid var(--pge-line);border-radius:12px;margin-top:10px}
+.cp table{width:100%;min-width:680px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.cp th,.cp td{text-align:right;padding:10px;border-bottom:1px solid var(--pge-line)}
+.cp th{position:sticky;top:0;background:#f3f7fb;color:#40556c}
+.cp td.l,.cp th.l{text-align:left}
+.cp tr.y{cursor:pointer}.cp tr.sel td{background:#eff6ff!important}
+.cp tr.y:focus{outline:3px solid #d6ad52;outline-offset:-3px}
+.cp .bar{height:9px;background:#e6ebef;border-radius:5px;position:relative;min-width:90px;margin:0 0 4px auto;max-width:150px}
+.cp .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.cp .tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
+.cp .ok{background:#28734b}.cp .warn{background:#9a6700}.cp .bad{background:#a4262c}.cp .na{background:#64748b}
+.cp h2{font-size:16px;margin:24px 0 8px;color:var(--pge-ink)}
+.cp .err{background:#fff1f0;border:1px solid #b3261e;padding:12px;border-radius:8px;margin-top:12px;font-size:13px;color:#7f1d1d}
+.cp .hint{font-size:12px;color:var(--pge-muted);line-height:1.6}
+@media(max-width:650px){.cp .ctl label{flex:1 1 42%}.cp .ctl .chk{padding-top:5px}.cp .kp{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.cp .kp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="topnav">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt="PGE-AM" class="logo"><span>Painel de Dados</span></a>
+<nav>
+<a href="index.html" data-n="index">Início</a>
+<a href="processual.html" data-n="processual">Judicialização do Estado</a>
+<a href="saj.html" data-n="saj">Acervo SAJ</a>
+<a href="ouvidoria.html" data-n="ouvidoria">Ouvidoria e Acesso à Informação</a>
+<a href="gestao.html" data-n="gestao">Gestão Administrativa e Planejamento</a>
+<a href="contratacoes.html" data-n="contratacoes">Contratações</a>
+<a href="comprometimento.html" data-n="comprometimento">Comprometimento orçamentário</a>
+<a href="api.html" data-n="api">Dados abertos (API)</a>
+</nav>
+<div class="a11y" role="toolbar" aria-label="Ferramentas de acessibilidade"><span>Acessibilidade</span><button type="button" data-a="menos" aria-label="Diminuir o tamanho da fonte">A-</button><button type="button" data-a="normal" aria-label="Tamanho normal da fonte">A</button><button type="button" data-a="mais" aria-label="Aumentar o tamanho da fonte">A+</button><button type="button" data-a="contraste" aria-pressed="false">Alto contraste</button></div>
+</header>
+<div id="conteudo" role="main" class="canvas"><main class="page cp">
+<section class="ban"><div><h1>Comprometimento orçamentário dos contratos</h1><div class="s">Procuradoria Geral do Estado do Amazonas · Coordenadoria de Transparência e Ouvidoria</div></div><div class="r">Fontes: Portal SGC e Portal da Transparência Fiscal (SEFAZ-AM)</div></section>
+<p class="hint">Estimativa da parcela da dotação orçamentária comprometida pelos contratos em cada exercício, descontada a reserva estimada para pessoal. A ferramenta apoia o planejamento e a identificação antecipada de riscos; não substitui a análise contábil, orçamentária ou jurídica de cada contratação.</p>
+<div class="ctl">
+<label>Unidade<select id="org"><option value="">PGE + FUNDPGE</option><option value="PGE">PGE</option><option value="FUNDPGE">FUNDPGE</option></select></label>
+<label>Ano inicial<select id="ano"></select></label>
+<label>Cenário de aditivos<select id="adit"><option value="0">Sem acréscimo</option><option value="10">+10%</option><option value="25" selected>+25% (simulação)</option></select></label>
+<label>Reserva para pessoal (R$ / ano)<input type="number" id="pes" min="0" step="100000"></label>
+<label class="chk"><input type="checkbox" id="vig" checked> Somente termos vigentes</label>
+<label class="chk"><input type="checkbox" id="out"> Incluir acordos, comodatos e outros termos</label>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="kp" id="kp" hidden></div>
+<div class="tw" id="tw" hidden><table id="tab"><thead><tr><th class="l">Exercício</th><th>Compromisso estimado</th><th>Capacidade para contratos</th><th>Comprometimento</th><th class="l">Situação</th></tr></thead><tbody></tbody></table></div>
+<p class="hint" id="rodape" hidden></p>
+<h2 id="tit" hidden></h2>
+<div class="tw" id="tw2" hidden><table id="top"><thead><tr><th class="l">Termo</th><th class="l">Fornecedor</th><th class="l">Vigência</th><th>Valor estimado no exercício</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">Metodologia: o valor atualizado de cada termo é distribuído linearmente pelos dias de sua vigência, por exercício. O cenário de aditivos aplica um acréscimo hipotético uniforme ao valor estimado; não representa aditivo celebrado nem autorização automática para aumento contratual. A capacidade é a dotação autorizada menos a reserva estimada para pessoal. Para exercícios sem dotação publicada, utiliza-se a dotação do exercício-base como referência, identificada com asterisco. A reserva de pessoal parte do grupo “Pessoal e Encargos Sociais” da base de despesas e pode ser ajustada manualmente. A base de despesas é consolidada; portanto, ao filtrar uma unidade isoladamente, a reserva de pessoal permanece uma estimativa de referência consolidada.</p>
+</main></div>
+<script>
+const $=s=>document.querySelector(s);
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const dias=(a,b)=>Math.max(1,Math.round((b-a)/864e5)+1);
+function csv(t){t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==';'){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else c+=ch}if(c!==''||r.length){r.push(c);rows.push(r)}const h=rows.shift()||[];return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),(x[i]??'').trim()])))}
+let C=[],DES=null,yr=null,anoBase=0;
+function noAno(c,y,f){const s=new Date(y,0,1),e=new Date(y,11,31),a=c.a>s?c.a:s,b=c.b<e?c.b:e;return b<a?0:c.v*f*dias(a,b)/dias(c.a,c.b)}
+function dotacao(){const o=$('#org').value;return o?Number(DES.por_ug?.[o]?.vaautorizado||0):Number(DES.totais?.vaautorizado||0)}
+function render(){
+ const f=1+(Number($('#adit').value)||0)/100,y0=Number($('#ano').value),pes=Math.max(0,Number($('#pes').value)||0);
+ const org=$('#org').value;
+ const cs=C.filter(c=>(!org||c.o===org)&&(!$('#vig').checked||c.vig)&&($('#out').checked||c.t==='Contrato'));
+ const autorizado=dotacao(),cap=Math.max(0,autorizado-pes),base=Number(DES.ano);
+ const tb=$('#tab tbody');tb.innerHTML='';let first=null;
+ for(let y=y0;y<y0+5;y++){
+  const comp=cs.reduce((s,c)=>s+noAno(c,y,f),0),pct=cap>0?comp/cap*100:null;
+  if(!first)first={y,comp,pct};
+  const st=pct==null?['na','Sem capacidade']:pct>100?['bad','Acima da capacidade']:pct>80?['warn','Atenção']:['ok','Dentro da capacidade'];
+  const tr=document.createElement('tr');tr.className='y'+(y===yr?' sel':'');tr.tabIndex=0;
+  const color=st[0]==='ok'?'#28734b':st[0]==='warn'?'#9a6700':'#a4262c';
+  tr.innerHTML='<td class="l">'+y+'</td><td>'+brl(comp)+'</td><td>'+brl(cap)+(y!==base?'*':'')+'</td><td>'+(pct===null?'—':'<div class="bar"><i style="width:'+Math.min(pct,100)+'%;background:'+color+'"></i></div>'+pct.toFixed(1).replace('.',',')+'%')+'</td><td class="l"><span class="tag '+st[0]+'">'+st[1]+'</span></td>';
+  const abrir=()=>{yr=y;render()};tr.onclick=abrir;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}};tb.appendChild(tr);
+ }
+ $('#kp').hidden=false;
+ $('#kp').innerHTML=[[brl(autorizado),'Dotação autorizada · '+base],[brl(pes),'Reserva estimada para pessoal'],[brl(cap),'Capacidade estimada para contratos'],[brl(first.comp),'Compromisso em '+first.y+(first.pct!==null?' · '+first.pct.toFixed(1).replace('.',',')+'%':'')]].map(k=>'<div class="v card"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>').join('');
+ $('#tw').hidden=false;$('#rodape').hidden=false;
+ $('#rodape').textContent='* Referência: dotação autorizada de '+base+', pois não há dotação futura publicada nesta base. Selecione um exercício para detalhar os dez termos de maior impacto. '+cs.length+' registros considerados.';
+ if(yr===null||yr<y0||yr>=y0+5)yr=y0;
+ const top=cs.map(c=>({c,v:noAno(c,yr,f)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,10);
+ $('#tit').hidden=false;$('#tit').textContent='Termos com maior impacto estimado em '+yr;
+ const t=$('#top tbody');t.innerHTML='';
+ top.forEach(({c,v})=>{const tr=document.createElement('tr');tr.innerHTML='<td class="l">'+esc(c.n)+'</td><td class="l">'+esc(c.f)+'</td><td class="l">'+c.a.toLocaleDateString('pt-BR')+' a '+c.b.toLocaleDateString('pt-BR')+'</td><td>'+brl(v)+'</td>';t.appendChild(tr)});
+ $('#tw2').hidden=!top.length;
+}
+(async()=>{
+ const m=$('#msg');m.textContent='Carregando dados oficiais do painel…';
+ try{
+  const [a,b]=await Promise.all([fetch('api/contratos.csv?v='+Date.now()),fetch('data/despesas.json?v='+Date.now())]);
+  if(!a.ok||!b.ok)throw new Error('Não foi possível localizar api/contratos.csv ou data/despesas.json.');
+  DES=await b.json();
+  C=csv(await a.text()).map(r=>({o:r.orgao,t:r.tipo,n:r.termo,f:r.fornecedor||(r.objeto||'').slice(0,80)||'—',v:Number(String(r.valor_atual||'0').replace(',','.')),a:dt(r.inicio),b:dt(r.termino),vig:/vigent/i.test(r.situacao)})).filter(c=>c.v>0&&c.a&&c.b&&c.b>=c.a);
+  const grupo=(DES.por_grupo||[]).find(x=>/pessoal/i.test(x[0]));
+  const meses=(DES.serie_mensal||[]).length||12;
+  $('#pes').value=grupo?Math.round(Number(grupo[1])*12/meses):0;
+  anoBase=Number(DES.ano)||new Date().getFullYear();
+  $('#ano').innerHTML=[anoBase,anoBase+1,anoBase+2].map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+  ['#org','#ano','#adit','#pes','#vig','#out'].forEach(s=>$(s).addEventListener('change',()=>{yr=null;render()}));
+  m.textContent='';render();
+ }catch(e){m.innerHTML='<div class="err"><strong>Não foi possível carregar os dados.</strong> '+esc(e.message)+' Confira se a página está sendo aberta pelo GitHub Pages.</div>'}
+})();
+</script>
+<script>(function(){var d=document;function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}function zoom(z){z=Math.max(.8,Math.min(1.6,z));d.body.style.zoom=z;save('pge_zoom',z)}var z=parseFloat((function(){try{return localStorage.getItem('pge_zoom')}catch(e){return null}})())||1;zoom(z);var ct=(function(){try{return localStorage.getItem('pge_contraste')==='1'}catch(e){return false}})();var bc=d.querySelector('[data-a=contraste]');function contraste(v){d.body.classList.toggle('contraste',v);bc&&bc.setAttribute('aria-pressed',v?'true':'false');save('pge_contraste',v?'1':'0')}contraste(ct);d.querySelectorAll('.a11y button').forEach(b=>b.addEventListener('click',()=>{var a=b.dataset.a;if(a==='mais')zoom((parseFloat(d.body.style.zoom)||1)+.1);else if(a==='menos')zoom((parseFloat(d.body.style.zoom)||1)-.1);else if(a==='normal')zoom(1);else if(a==='contraste')contraste(!d.body.classList.contains('contraste'))}))})();</script>
+<script src="assets/nav.js"></script>
+</body></html>
