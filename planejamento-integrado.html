@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(window.self!==window.top){document.documentElement.classList.add('embed')}</script>
+<title>Planejamento integrado e PPA — PGE-AM</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<style>
+.pi{max-width:1280px;margin:0 auto;padding:4px 8px 32px;color:var(--pge-ink)}
+.pi .intro{font-size:13px;color:var(--pge-muted);line-height:1.6;margin:8px 0 16px}
+.pi .stamp{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.pi .stamp span{font-size:11px;border:1px solid var(--pge-line);border-radius:30px;padding:5px 10px;background:#fff}
+.pi .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.pi .k{background:#fff;border:1px solid var(--pge-line);border-radius:12px;padding:15px;min-width:0}
+.pi .k .v{font-size:clamp(20px,2.4vw,28px);font-weight:750;letter-spacing:-.5px;overflow-wrap:anywhere}
+.pi .k .l{font-size:12px;color:var(--pge-muted);margin-top:5px;line-height:1.45}
+.pi h2{font-size:17px;margin:24px 0 9px}
+.pi h3{font-size:13px;margin:0 0 10px}
+.pi .panel{background:#fff;border:1px solid var(--pge-line);border-radius:12px;padding:15px;margin:10px 0}
+.pi .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pi .barrow{display:grid;grid-template-columns:minmax(130px,1fr) minmax(100px,2fr) auto;gap:9px;align-items:center;margin:11px 0;font-size:12px}
+.pi .track{height:10px;background:#edf1f5;border-radius:8px;overflow:hidden}
+.pi .track i{display:block;height:100%;background:#2367a5;border-radius:8px}
+.pi .amt{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.pi table{width:100%;border-collapse:collapse;font-size:12px}
+.pi th,.pi td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--pge-line)}
+.pi th:last-child,.pi td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pi .note{font-size:11px;color:var(--pge-muted);line-height:1.6}
+.pi .notice{border-left:4px solid #bd8b27;background:#fff9e9;padding:12px 14px;border-radius:6px;font-size:12px;line-height:1.6}
+.pi .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.pi label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--pge-muted);font-weight:650}
+.pi input{font:inherit;padding:8px;border:1px solid var(--pge-line);border-radius:7px;width:125px}
+.pi .status{display:inline-block;border-radius:30px;padding:3px 8px;background:#fff3d6;color:#76530a;font-size:10px;font-weight:700}
+.pi .ok{background:#e7f4eb;color:#23643c}
+@media(max-width:600px){.pi .barrow{grid-template-columns:1fr auto}.pi .track{grid-column:1/-1;grid-row:2}.pi .amt{grid-column:2;grid-row:1}}
+</style>
+</head>
+<body>
+<main class="pi" id="conteudo">
+<div class="intro">Visão consolidada dos recursos necessários ao funcionamento da Procuradoria-Geral do Estado: orçamento, força de trabalho, bolsas, contratos, custeio e investimentos. Os valores projetados são estimativas gerenciais e não substituem a execução oficial nem a programação do PPA/LOA.</div>
+<div class="stamp"><span id="ref-orc">Orçamento: carregando…</span><span id="ref-folha">Folha: carregando…</span><span id="ref-bolsas">Bolsas: carregando…</span></div>
+<div class="grid">
+ <div class="k"><div class="v" id="k-aut">—</div><div class="l">Dotação autorizada · PGE + FUNDPGE</div></div>
+ <div class="k"><div class="v" id="k-pag">—</div><div class="l">Despesa paga acumulada · base orçamentária</div></div>
+ <div class="k"><div class="v" id="k-folha">—</div><div class="l">Remuneração bruta acumulada · servidores · jan–out/2026</div></div>
+ <div class="k"><div class="v" id="k-bolsa">—</div><div class="l">Bolsas de estágio e residência · último mês disponível</div></div>
+ <div class="k"><div class="v" id="k-contratos">—</div><div class="l">Valor vigente informado na base de contratos · carteira, não gasto anual</div></div>
+</div>
+<div class="notice"><strong>Como interpretar:</strong> folha, bolsas, contratos e execução orçamentária são dimensões relacionadas. Não some os indicadores desta tela: a execução paga já contém despesas classificadas no orçamento, inclusive pessoal e parte dos pagamentos de bolsas/contratos. As estimativas aparecem separadas para planejamento, sem duplicar o total oficial.</div>
+<h2>1. Estrutura de execução orçamentária</h2>
+<div class="twocol">
+ <section class="panel"><h3>Execução consolidada</h3><div id="exec-bars"></div><p class="note" id="saldo-nota"></p></section>
+ <section class="panel"><h3>Composição por grupo de despesa</h3><div id="grupo-bars"></div><p class="note">Valores publicados na base de execução; não representam despesas adicionais aos totais pagos.</p></section>
+</div>
+<h2>2. Pessoal, estágio e residência</h2>
+<div class="twocol">
+ <section class="panel"><h3>Servidores — remuneração bruta</h3><div class="grid">
+ <div class="k"><div class="v" id="qtd-servidores">—</div><div class="l">Pessoas na folha · último mês</div></div>
+ <div class="k"><div class="v" id="media-folha">—</div><div class="l">Média mensal bruta observada em 2026</div></div>
+ </div><div class="note" id="folha-info"></div></section>
+ <section class="panel"><h3>Estagiários e residentes</h3><div id="bolsa-detalhe"></div><p class="note">Pagamentos identificados nas naturezas 33903607 (estagiários) e 33903648 (bolsas de residentes jurídicos). Quantidades e valores podem variar mensalmente.</p></section>
+</div>
+<h2>3. Projeção gerencial de despesas recorrentes</h2>
+<div class="panel">
+ <p class="note">Projeção indicativa a partir da execução e das séries mensais existentes. Ajuste as premissas para simular crescimento. A projeção de pessoal parte da média bruta mensal observada na folha; não é uma previsão oficial de folha, encargos ou reajustes.</p>
+ <div class="controls">
+  <label>Crescimento anual estimado da folha (%)<input id="cres-folha" type="number" min="-20" max="40" step="0.5" value="5"></label>
+  <label>Crescimento anual de outras despesas (%)<input id="cres-outros" type="number" min="-20" max="40" step="0.5" value="4"></label>
+  <label>Horizonte (anos)<input id="horizonte" type="number" min="1" max="5" step="1" value="4"></label>
+ </div>
+ <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Exercício</th><th>Folha estimada*</th><th>Outras despesas correntes estimadas**</th><th>Total indicativo</th></tr></thead><tbody id="proj-body"></tbody></table></div>
+ <p class="note">* Annualização da média de remuneração bruta observada em 2026, com crescimento informado. ** Base anualizada das demais despesas correntes pagas, excluída a rubrica de pessoal e encargos. A tabela é cenário de sensibilidade, não dotação aprovada nem previsão oficial.</p>
+</div>
+<h2>4. Vinculação ao PPA 2024–2027</h2>
+<div class="twocol">
+ <section class="panel"><h3>Programas identificados na execução</h3><div id="programas"></div></section>
+ <section class="panel"><h3>Mapa de integração a completar</h3>
+ <table><tbody>
+ <tr><td>Programa e objetivo do PPA</td><td><span class="status ok">Base parcial</span></td></tr>
+ <tr><td>Ação orçamentária e produto</td><td><span class="status">Conferência necessária</span></td></tr>
+ <tr><td>Meta física e meta financeira</td><td><span class="status">Aguardando base PPA</span></td></tr>
+ <tr><td>Indicador de resultado e execução</td><td><span class="status">Aguardando vinculação</span></td></tr>
+ <tr><td>LOA, créditos e execução por ação</td><td><span class="status ok">Execução agregada disponível</span></td></tr>
+ </tbody></table>
+ </section>
+</div>
+<h2>5. Despesas que entram no inventário completo</h2>
+<div class="panel">
+ <div class="twocol">
+  <div><h3>Pessoal e força de trabalho</h3><p class="note">Servidores efetivos, comissionados, cedidos e requisitados; encargos patronais; benefícios; férias e 13º; ressarcimentos; estagiários; residentes; terceirizados alocados.</p>
+  <h3>Operação e custeio</h3><p class="note">Energia, água, telefonia, internet, limpeza, vigilância, manutenção predial, material de expediente, combustível, diárias, passagens, capacitação, eventos, correios e serviços técnicos.</p></div>
+  <div><h3>Contratos e obrigações futuras</h3><p class="note">Serviços continuados, tecnologia, locações, seguros, contratos de gestão, reajustes, repactuações, aditivos, renovações e restos a pagar.</p>
+  <h3>Investimentos e patrimônio</h3><p class="note">Obras, reformas, equipamentos, mobiliário, veículos, sistemas, infraestrutura, modernização e expansão das unidades.</p></div>
+ </div>
+</div>
+<div class="note" id="fontes">Fontes: arquivos de dados já mantidos no Painel de Dados da PGE-AM. Valores monetários em reais. Atualizações e cobertura dependem da data de coleta de cada base.</div>
+</main>
+<script>
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pct=n=>(Number(n)||0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const el=id=>document.getElementById(id);
+function barRows(id,rows,total){el(id).innerHTML=rows.map(([name,val])=>'<div class="barrow"><span>'+name+'</span><span class="track"><i style="width:'+Math.max(0,Math.min(100,total?val/total*100:0))+'%"></i></span><span class="amt">'+brl(val)+'</span></div>').join('')}
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');let rows=[],r=[],c='',q=false;for(let i=0;i<t.length;i++){let x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===';'){r.push(c);c=''}else if(x==='\n'||x==='\r'){if(x==='\r'&&t[i+1]==='\n')i++;r.push(c);if(r.length>1)rows.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);rows.push(r)}let h=rows.shift()||[];return rows.map(a=>Object.fromEntries(h.map((k,i)=>[k.trim(),(a[i]||'').trim()])))}
+let D,T,E,C=[];
+function project(){
+ if(!D||!T)return;
+ let gf=Number(el('cres-folha').value)||0,go=Number(el('cres-outros').value)||0,h=Math.max(1,Math.min(5,Number(el('horizonte').value)||4));
+ let series=T.folha.filter(r=>r[0].startsWith('2026-'));
+ let media=series.reduce((s,r)=>s+Number(r[2]||0),0)/(series.length||1);
+ let pg=D.por_grupo||[],person=(pg.find(r=>/pessoal/i.test(r[0]))||[])[1]||0;
+ let outros=Math.max(0,Number(D.totais.vapago)-Number(person));
+ // Annualize YTD other expenses through October. Does not add bolsa series a second time.
+ let months=(D.serie_mensal||[]).length||10;
+ let baseOutros=outros/months*12;
+ let rows='';
+ for(let i=0;i<h;i++){let y=2026+i,folha=media*12*Math.pow(1+gf/100,i),out=baseOutros*Math.pow(1+go/100,i);rows+='<tr><td>'+y+'</td><td>'+brl(folha)+'</td><td>'+brl(out)+'</td><td><strong>'+brl(folha+out)+'</strong></td></tr>'}
+ el('proj-body').innerHTML=rows;
+}
+Promise.all([fetch('data/despesas.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('despesas');return r.json()}),fetch('data/transparencia.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('folha');return r.json()}),fetch('data/estagiarios.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('bolsas');return r.json()}),fetch('api/contratos.csv?v='+Date.now()).then(r=>{if(!r.ok)throw Error('contratos');return r.text()})]).then(([d,t,e,c])=>{
+ D=d;T=t;E=e;C=parseCSV(c);
+ let total=Number(D.totais.vapago),aut=Number(D.totais.vaautorizado);
+ el('ref-orc').textContent='Execução: '+D.referencia+' · atualizado '+D.atualizado_em;
+ el('ref-folha').textContent='Folha: '+T.folha_ref+' · atualizado '+T.atualizado_em;
+ el('ref-bolsas').textContent='Bolsas: '+E.referencia_rotulo+' · atualizado '+E.atualizado_em;
+ el('k-aut').textContent=brl(aut);el('k-pag').textContent=brl(total);
+ let folha=T.folha.filter(r=>r[0].startsWith('2026-'));let ftotal=folha.reduce((s,r)=>s+Number(r[2]||0),0);
+ el('k-folha').textContent=brl(ftotal);
+ let mes=(E.serie_mensal||[]).slice(-1)[0]||[];let btotal=Number(mes[4]||0)+Number(mes[5]||0);
+ el('k-bolsa').textContent=brl(btotal);
+ let contratos=C.filter(x=>/vigent/i.test(x.situacao)).reduce((s,x)=>s+Math.max(0,Number(String(x.valor_atual||'0').replace(',','.'))),0);
+ el('k-contratos').textContent=brl(contratos);
+ el('qtd-servidores').textContent=Number((T.folha||[]).slice(-1)[0]?.[1]||0).toLocaleString('pt-BR');
+ el('media-folha').textContent=brl(ftotal/(folha.length||1));
+ el('folha-info').textContent='Remuneração bruta acumulada informada: '+brl(ftotal)+'. Líquido acumulado no período: '+brl(folha.reduce((s,r)=>s+Number(r[3]||0),0))+'. Série disponível de janeiro a outubro de 2026; a folha mensal mais recente é '+T.folha_ref+'.';
+ el('bolsa-detalhe').innerHTML='<div class="barrow"><span>Estagiários · '+Number(mes[1]||0)+' pessoas</span><span></span><span class="amt">'+brl(mes[4])+'</span></div><div class="barrow"><span>Residentes · '+Number(mes[3]||0)+' pessoas</span><span></span><span class="amt">'+brl(mes[5])+'</span></div><div class="note">Total de '+(Number(mes[1]||0)+Number(mes[3]||0))+' bolsistas no mês de '+mes[1]+' · '+mes[0]+'.</div>';
+ let stages=[['Dotação autorizada',D.totais.vaautorizado],['Empenhado',D.totais.vaempenhado],['Liquidado',D.totais.valiquidado],['Pago',D.totais.vapago]];
+ barRows('exec-bars',stages,aut);
+ el('saldo-nota').textContent='Diferença entre dotação autorizada e pago: '+brl(aut-total)+'. Não equivale a saldo livre: é necessário descontar empenhos, compromissos e demais vinculações.';
+ barRows('grupo-bars',D.por_grupo||[],(D.por_grupo||[]).reduce((s,r)=>s+Number(r[1]||0),0));
+ barRows('programas',D.por_programa||[],(D.por_programa||[]).reduce((s,r)=>s+Number(r[1]||0),0));
+ el('fontes').textContent='Fontes: data/despesas.json (SEFAZ-AM, execução orçamentária, '+D.referencia+'); data/transparencia.json (folha, '+T.folha_ref+'); data/estagiarios.json (pagamentos de bolsas, '+E.referencia_rotulo+'); api/contratos.csv (carteira contratual). As datas de referência são distintas.';
+ project();
+ ['cres-folha','cres-outros','horizonte'].forEach(id=>el(id).addEventListener('input',project));
+}).catch(err=>{el('fontes').textContent='Não foi possível carregar todas as bases locais. Verifique os arquivos data/despesas.json, data/transparencia.json, data/estagiarios.json e api/contratos.csv. ('+err.message+')';});
+</script>
+</body></html>
