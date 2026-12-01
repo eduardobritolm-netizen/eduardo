@@ -62,7 +62,7 @@
 </div>
 <h2>3. Projeção gerencial de despesas recorrentes</h2>
 <div class="panel">
- <p class="note">Projeção indicativa a partir da execução e das séries mensais existentes. Ajuste as premissas para simular crescimento. A projeção de pessoal parte da média bruta mensal observada na folha; não é uma previsão oficial de folha, encargos ou reajustes.</p>
+ <p class="note">Projeção indicativa a partir da execução e das séries mensais existentes. Ajuste as premissas para simular crescimento. A projeção de pessoal parte da execução acumulada do grupo Pessoal e Encargos Sociais, anualizada; não é uma previsão oficial de folha ou reajustes.</p>
  <div class="controls">
   <label>Crescimento anual estimado da folha (%)<input id="cres-folha" type="number" min="-20" max="40" step="0.5" value="5"></label>
   <label>Crescimento anual de outras despesas (%)<input id="cres-outros" type="number" min="-20" max="40" step="0.5" value="4"></label>
@@ -105,13 +105,11 @@ let D,T,E,C=[];
 function project(){
  if(!D||!T)return;
  let gf=Number(el('cres-folha').value)||0,go=Number(el('cres-outros').value)||0,h=Math.max(1,Math.min(5,Number(el('horizonte').value)||4));
- let series=T.folha.filter(r=>r[0].startsWith('2026-'));
- let media=series.reduce((s,r)=>s+Number(r[2]||0),0)/(series.length||1);
- let pg=D.por_grupo||[],person=(pg.find(r=>/pessoal/i.test(r[0]))||[])[1]||0;
- let outros=Math.max(0,Number(D.totais.vapago)-Number(person));
- // Annualize YTD other expenses through October. Does not add bolsa series a second time.
+ let pg=D.por_grupo||[],person=Number((pg.find(r=>/pessoal/i.test(r[0]))||[])[1]||0);
  let months=(D.serie_mensal||[]).length||10;
- let baseOutros=outros/months*12;
+ let outros=Math.max(0,Number(D.totais.vapago)-person);
+ // Annualiza separadamente pessoal e demais despesas pagas no período.
+ let basePessoal=person/months*12,baseOutros=outros/months*12;
  let rows='';
  for(let i=0;i<h;i++){let y=2026+i,folha=basePessoal*Math.pow(1+gf/100,i),out=baseOutros*Math.pow(1+go/100,i);rows+='<tr><td>'+y+'</td><td>'+brl(folha)+'</td><td>'+brl(out)+'</td><td><strong>'+brl(folha+out)+'</strong></td></tr>'}
  el('proj-body').innerHTML=rows;
