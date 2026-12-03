@@ -39,8 +39,7 @@ indicado nas notas de cada visual. Os KPIs e a tabela, esses sim, distinguem cad
 
 ## Coleta automática (GitHub Actions)
 
-O robô (`.github/workflows/atualizar.yml`) roda todo dia às **02h17 de Manaus** (06h17 UTC),
-executa `scripts/atualizar.py` e publica o resultado quando há mudança. Cada coletor é independente:
+O robô é dividido em **workflows independentes**, um por grupo de fontes, que rodam em horários diferentes e publicam cada um o seu resultado: `atualizar-despesas.yml` (02h17), `atualizar-pncp.yml` (02h47), `atualizar-judiciario.yml` (03h17), `atualizar-ouvidoria.yml` (03h47) e `atualizar-transparencia.yml` (04h17), todos em horário de Manaus. Cada um executa `python atualizar.py GRUPO`. Ao final de cada coleta, `atualizar-api.yml` regenera a pasta `api/`. Uma fonte lenta ou fora do ar só atrasa o próprio grupo. Cada coletor é independente:
 se uma fonte estiver fora do ar, o robô mantém o último dado daquela fonte e atualiza as demais.
 O log fica em **Actions**; a data de cada fonte aparece na tabela "Situação das fontes" da página inicial.
 

@@ -1,0 +1,38 @@
+name: "Atualizar API"
+on:
+  workflow_run:
+    workflows: ["Coleta: despesas", "Coleta: PNCP e contratos", "Coleta: judiciário", "Coleta: ouvidoria", "Coleta: transparência"]
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: atualizar-api
+  cancel-in-progress: false
+jobs:
+  api:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Regenerar a API (api/) a partir dos dados publicados
+        run: cd scripts && python -u atualizar.py api
+      - name: Publicar se houver mudança
+        if: always()
+        run: |
+          git config user.name "robo-painel"
+          git config user.email "robo-painel@users.noreply.github.com"
+          git add data/ api/
+          if git diff --cached --quiet; then echo "Sem mudanças para publicar."; exit 0; fi
+          git commit -m "Atualização automática — API ($(date +%F))"
+          for t in 1 2 3 4 5; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            echo "Push recusado (tentativa $t); tentando de novo."; sleep $((t*5))
+          done
+          exit 1
