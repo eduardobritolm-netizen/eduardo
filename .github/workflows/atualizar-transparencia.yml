@@ -18,6 +18,13 @@ jobs:
           fetch-depth: 50
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - run: pip install playwright
+      - name: Instalar navegador para a relação de pagamentos da SEFAZ
+        run: python -m playwright install --with-deps chromium
+      - name: Baixar relação de pagamentos da PGE (SEFAZ)
+        continue-on-error: true   # se falhar, estagiarios.py mantém o último dado publicado
+        timeout-minutes: 15
+        run: cd scripts && python -u baixar_pagamentos_sefaz.py
       - name: Coletar Portal da Transparência AM e estagiários
         timeout-minutes: 50
         run: cd scripts && python -u atualizar.py transparencia
