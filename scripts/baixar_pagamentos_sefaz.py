@@ -102,7 +102,8 @@ def baixar(ano: int | None = None) -> Path | None:
             selecionar(page, "01 - Janeiro", 1, f"{mes_fim:02d} - {MESES[mes_fim - 1]}")  # Mês fim
 
             orgao = page.locator("select").filter(has=page.locator("option", has_text="011103")).first
-            orgao.select_option(label=orgao.locator("option", has_text="011103").first.inner_text())
+            valor_orgao = orgao.locator("option", has_text="011103").first.get_attribute("value") or UG_PGE
+            orgao.select_option(value=valor_orgao)
 
             page.get_by_role("button", name=re.compile(r"pesquisar", re.I)).first.click()
             page.get_by_text(re.compile(r"Dados atualizados em", re.I)).first.wait_for(timeout=120_000)
