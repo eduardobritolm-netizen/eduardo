@@ -55,7 +55,7 @@
 <label>Unidade<select id="org"><option value="">PGE + FUNDPGE</option><option value="PGE">PGE</option><option value="FUNDPGE">FUNDPGE</option></select></label>
 <label>Ano inicial<select id="ano"></select></label>
 <label>Cenário de aditivos<select id="adit"><option value="0">Sem acréscimo</option><option value="10">+10%</option><option value="25" selected>+25% (simulação)</option></select></label>
-<label>Reserva para pessoal (R$ / ano)<input type="number" id="pes" min="0" step="100000"></label>
+<label>Reserva para pessoal e bolsas (R$ / ano)<input type="number" id="pes" min="0" step="100000"></label>
 <label class="chk"><input type="checkbox" id="vig" checked> Somente termos vigentes</label>
 <label class="chk"><input type="checkbox" id="out"> Incluir acordos, comodatos e outros termos</label>
 </div>
@@ -65,7 +65,7 @@
 <p class="hint" id="rodape" hidden></p>
 <h2 id="tit" hidden></h2>
 <div class="tw" id="tw2" hidden><table id="top"><thead><tr><th class="l">Termo</th><th class="l">Fornecedor</th><th class="l">Vigência</th><th>Valor estimado no exercício</th></tr></thead><tbody></tbody></table></div>
-<p class="hint">Metodologia: o valor atualizado de cada termo é distribuído linearmente pelos dias de sua vigência, por exercício. O cenário de aditivos aplica um acréscimo hipotético uniforme ao valor estimado; não representa aditivo celebrado nem autorização automática para aumento contratual. A capacidade é a dotação autorizada menos a reserva estimada para pessoal. Para exercícios sem dotação publicada, utiliza-se a dotação do exercício-base como referência, identificada com asterisco. A reserva de pessoal parte do grupo “Pessoal e Encargos Sociais” da base de despesas e pode ser ajustada manualmente. A base de despesas é consolidada; portanto, ao filtrar uma unidade isoladamente, a reserva de pessoal permanece uma estimativa de referência consolidada.</p>
+<p class="hint">Metodologia: o valor atualizado de cada termo é distribuído linearmente pelos dias de sua vigência, por exercício. O cenário de aditivos aplica um acréscimo hipotético uniforme ao valor estimado; não representa aditivo celebrado nem autorização automática para aumento contratual. A capacidade é a dotação autorizada menos a reserva estimada para pessoal e bolsas. A reserva soma o grupo Pessoal e Encargos Sociais, anualizado pelo que já foi pago, e as bolsas de estagiários e residentes jurídicos (natureza 33903607 e 33903648), pela média mensal paga no período divulgado × 12. Para exercícios sem dotação publicada, utiliza-se a dotação do exercício-base como referência, identificada com asterisco. A reserva de pessoal parte do grupo “Pessoal e Encargos Sociais” da base de despesas e pode ser ajustada manualmente. A base de despesas é consolidada; portanto, ao filtrar uma unidade isoladamente, a reserva de pessoal permanece uma estimativa de referência consolidada.</p>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -93,7 +93,7 @@ function render(){
   const abrir=()=>{yr=y;render()};tr.onclick=abrir;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}};tb.appendChild(tr);
  }
  $('#kp').hidden=false;
- $('#kp').innerHTML=[[brl(autorizado),'Dotação autorizada · '+base],[brl(pes),'Reserva estimada para pessoal'],[brl(cap),'Capacidade estimada para contratos'],[brl(first.comp),'Compromisso em '+first.y+(first.pct!==null?' · '+first.pct.toFixed(1).replace('.',',')+'%':'')]].map(k=>'<div class="v card"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>').join('');
+ $('#kp').innerHTML=[[brl(autorizado),'Dotação autorizada · '+base],[brl(pes),'Reserva estimada para pessoal e bolsas'],[brl(cap),'Capacidade estimada para contratos'],[brl(first.comp),'Compromisso em '+first.y+(first.pct!==null?' · '+first.pct.toFixed(1).replace('.',',')+'%':'')]].map(k=>'<div class="v card"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>').join('');
  $('#tw').hidden=false;$('#rodape').hidden=false;
  $('#rodape').textContent='* Referência: dotação autorizada de '+base+', pois não há dotação futura publicada nesta base. Selecione um exercício para detalhar os dez termos de maior impacto. '+cs.length+' registros considerados.';
  if(yr===null||yr<y0||yr>=y0+5)yr=y0;
@@ -106,13 +106,16 @@ function render(){
 (async()=>{
  const m=$('#msg');m.textContent='Carregando dados oficiais do painel…';
  try{
-  const [a,b]=await Promise.all([fetch('api/contratos.csv?v='+Date.now()),fetch('data/despesas.json?v='+Date.now())]);
-  if(!a.ok||!b.ok)throw new Error('Não foi possível localizar api/contratos.csv ou data/despesas.json.');
+  const [a,b,c]=await Promise.all([fetch('api/contratos.csv?v='+Date.now()),fetch('data/despesas.json?v='+Date.now()),fetch('data/estagiarios.json?v='+Date.now())]);
+  if(!a.ok||!b.ok||!c.ok)throw new Error('Não foi possível localizar api/contratos.csv, data/despesas.json ou data/estagiarios.json.');
   DES=await b.json();
+  const EST=await c.json();
   C=csv(await a.text()).map(r=>({o:r.orgao,t:r.tipo,n:r.termo,f:r.fornecedor||(r.objeto||'').slice(0,80)||'—',v:Number(String(r.valor_atual||'0').replace(',','.')),a:dt(r.inicio),b:dt(r.termino),vig:/vigent/i.test(r.situacao)})).filter(c=>c.v>0&&c.a&&c.b&&c.b>=c.a);
   const grupo=(DES.por_grupo||[]).find(x=>/pessoal/i.test(x[0]));
   const meses=(DES.serie_mensal||[]).length||12;
-  $('#pes').value=grupo?Math.round(Number(grupo[1])*12/meses):0;
+  const sBolsa=EST.serie_mensal||[];
+  const bolsaAno=sBolsa.length?sBolsa.reduce((s,r)=>s+Number(r[4]||0)+Number(r[5]||0),0)/sBolsa.length*12:0;
+  $('#pes').value=Math.round((grupo?Number(grupo[1])*12/meses:0)+bolsaAno);
   anoBase=Number(DES.ano)||new Date().getFullYear();
   $('#ano').innerHTML=[anoBase,anoBase+1,anoBase+2].map(y=>'<option value="'+y+'">'+y+'</option>').join('');
   ['#org','#ano','#adit','#pes','#vig','#out'].forEach(s=>$(s).addEventListener('change',()=>{yr=null;render()}));
