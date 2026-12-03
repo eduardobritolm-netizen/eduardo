@@ -102,7 +102,11 @@ def baixar(ano: int | None = None) -> Path | None:
             selecionar(page, "01 - Janeiro", 1, f"{mes_fim:02d} - {MESES[mes_fim - 1]}")  # Mês fim
 
             orgao = page.locator("select").filter(has=page.locator("option", has_text="011103")).first
-            valor_orgao = orgao.locator("option", has_text="011103").first.get_attribute("value") or UG_PGE
+            # Lê as opções pelo DOM (evaluate não espera visibilidade, ao contrário de get_attribute).
+            valor_orgao = orgao.evaluate(
+                "(el) => { const o = [...el.options].find(x => x.text.trim().startsWith('011103'));"
+                " return o ? o.value : null; }"
+            ) or UG_PGE
             orgao.select_option(value=valor_orgao)
 
             page.get_by_role("button", name=re.compile(r"pesquisar", re.I)).first.click()
