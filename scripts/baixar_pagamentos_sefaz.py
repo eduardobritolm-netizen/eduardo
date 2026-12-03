@@ -101,20 +101,22 @@ def baixar(ano: int | None = None) -> Path | None:
             selecionar(page, "01 - Janeiro", 0, "01 - Janeiro")            # Mês início
             selecionar(page, "01 - Janeiro", 1, f"{mes_fim:02d} - {MESES[mes_fim - 1]}")  # Mês fim
 
-            orgao = page.locator("select").filter(has=page.locator("option", has_text="011103")).first
-            # Lê as opções pelo DOM (evaluate não espera visibilidade, ao contrário de get_attribute).
-            valor_orgao = orgao.evaluate(
-                "(el) => { const o = [...el.options].find(x => x.text.trim().startsWith('011103'));"
-                " return o ? o.value : null; }"
-            ) or UG_PGE
-            orgao.select_option(value=valor_orgao)
+            # O filtro Órgão só existe depois de marcado em "Adicionar Filtros".
+            page.get_by_role("button", name=re.compile(r"Adicionar Filtros", re.I)).first.click()
+            page.get_by_text("Órgão", exact=True).first.click()
+            page.keyboard.press("Escape")
+            orgao = page.locator("select").filter(has=page.locator('option[value="011103"]')).first
+            orgao.wait_for(state="attached", timeout=30_000)
+            orgao.select_option(value=UG_PGE)
 
             page.get_by_role("button", name=re.compile(r"pesquisar", re.I)).first.click()
             page.get_by_text(re.compile(r"Dados atualizados em", re.I)).first.wait_for(timeout=120_000)
 
-            icone_csv = page.locator(
-                'img[alt*="csv" i], img[src*="csv" i], a[title*="csv" i], [title*="CSV" i]'
-            ).first
+            # A exportação pede confirmação ("Você deseja exportar os dados no formato CSV?").
+            page.on("dialog", lambda dialogo: dialogo.accept())
+            icone_csv = page.get_by_text(re.compile(r"Exportar Dados", re.I)).first.locator(
+                "xpath=following::*[self::img or self::a or self::button][1]"
+            )
             icone_csv.wait_for(state="visible", timeout=30_000)
             with page.expect_download(timeout=240_000) as evento:
                 icone_csv.click()
