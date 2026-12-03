@@ -95,9 +95,9 @@ function render(){
  $('#kp').hidden=false;
  $('#kp').innerHTML=[[brl(autorizado),'Dotação autorizada · '+base],[brl(pes),'Reserva estimada para pessoal e bolsas'],[brl(cap),'Capacidade estimada para contratos'],[brl(first.comp),'Compromisso em '+first.y+(first.pct!==null?' · '+first.pct.toFixed(1).replace('.',',')+'%':'')]].map(k=>'<div class="v card"><div class="n">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>').join('');
  $('#tw').hidden=false;$('#rodape').hidden=false;
- $('#rodape').textContent='* Referência: dotação autorizada de '+base+', pois não há dotação futura publicada nesta base. Selecione um exercício para detalhar os dez termos de maior impacto. '+cs.length+' registros considerados.';
+ $('#rodape').textContent='* Referência: dotação autorizada de '+base+', pois não há dotação futura publicada nesta base. Selecione um exercício para ver todos os termos, do de maior para o de menor impacto. '+cs.length+' registros considerados.';
  if(yr===null||yr<y0||yr>=y0+5)yr=y0;
- const top=cs.map(c=>({c,v:noAno(c,yr,f)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,10);
+ const top=cs.map(c=>({c,v:noAno(c,yr,f)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
  $('#tit').hidden=false;$('#tit').textContent='Termos com maior impacto estimado em '+yr;
  const t=$('#top tbody');t.innerHTML='';
  top.forEach(({c,v})=>{const tr=document.createElement('tr');tr.innerHTML='<td class="l">'+esc(c.n)+'</td><td class="l">'+esc(c.f)+'</td><td class="l">'+c.a.toLocaleDateString('pt-BR')+' a '+c.b.toLocaleDateString('pt-BR')+'</td><td>'+brl(v)+'</td>';t.appendChild(tr)});
