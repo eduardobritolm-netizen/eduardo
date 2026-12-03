@@ -103,7 +103,7 @@ api/         ← API pública (JSON, CSV, catálogo e OpenAPI), gerada pelo rob�
 scripts/     ← coletores em Python e o orquestrador atualizar.py
 fontes/      ← insumos de coleta e referências (ex.: ouvidoria, referencia_sica.html)
 colab/       ← notebook de coleta manual
-.github/workflows/atualizar.yml  ← agendamento diário
+.github/workflows/atualizar-*.yml  ← agendamento diário, um workflow por grupo
 ```
 
 ## Licenças das fontes
