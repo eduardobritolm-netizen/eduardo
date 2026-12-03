@@ -1,379 +1,357 @@
 {
-  "titulo": "API de Dados Abertos da Procuradoria Geral do Estado do Amazonas",
-  "gerado_em": "2026-11-25",
-  "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-  "conjuntos": [
+ "titulo": "API de Dados Abertos da Procuradoria Geral do Estado do Amazonas",
+ "gerado_em": "2026-12-03",
+ "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+ "conjuntos": [
+  {
+   "identificador": "processual-classes",
+   "titulo": "Processos por classe e ano – TJAM",
+   "descricao": "Ações ajuizadas no TJAM por classe processual (mandado de segurança, ação civil pública, juizado da Fazenda etc.).",
+   "fonte": "CNJ – API Pública do DataJud",
+   "atualizado_em": "2026-12-03",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
     {
-      "identificador": "processual-classes",
-      "titulo": "Processos por classe e ano – TJAM",
-      "descricao": "Ações ajuizadas no TJAM por classe processual (mandado de segurança, ação civil pública, juizado da Fazenda etc.).",
-      "fonte": "CNJ – API Pública do DataJud",
-      "atualizado_em": "2026-11-24",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/processual-classes.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/processual-classes.csv"
-        }
-      ],
-      "campos": {
-        "classe": "código interno da classe",
-        "nome": "nome da classe (TPU/CNJ)",
-        "ano": "ano de ajuizamento",
-        "processos_ajuizados": "quantidade"
-      }
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/processual-classes.json"
     },
     {
-      "identificador": "processual-assuntos",
-      "titulo": "Assuntos mais frequentes por classe – TJAM",
-      "descricao": "Os doze assuntos (causas) mais frequentes de cada classe processual acompanhada no TJAM. Um processo pode ter mais de um assunto.",
-      "fonte": "CNJ – API Pública do DataJud",
-      "atualizado_em": "2026-11-24",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/processual-assuntos.csv"
-        }
-      ],
-      "campos": {
-        "classe": "código interno da classe",
-        "nome": "nome da classe",
-        "grupo": "grupo de classes do painel",
-        "assunto_codigo": "código do assunto (TPU/CNJ)",
-        "assunto": "nome do assunto",
-        "processos": "quantidade"
-      }
-    },
-    {
-      "identificador": "estado-parte",
-      "titulo": "Estado do Amazonas como parte – por órgão julgador e tribunal",
-      "descricao": "Processos pendentes em que o Estado é réu ou autor, por unidade do TJAM, e comparação com TRT11 e TRF1.",
-      "fonte": "CNJ – Painel Grandes Litigantes (transcrição)",
-      "atualizado_em": "2026-09-30",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estado-parte.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estado-parte-orgaos.csv"
-        }
-      ],
-      "campos": {
-        "orgao_julgador": "unidade judiciária",
-        "grau": "grau de jurisdição",
-        "estado_reu": "pendentes com o Estado no polo passivo",
-        "estado_autor": "pendentes com o Estado no polo ativo"
-      }
-    },
-    {
-      "identificador": "ouvidoria",
-      "titulo": "Manifestações de ouvidoria da PGE-AM",
-      "descricao": "Manifestações recebidas pela PGE no Fala.BR, agregadas por ano, tipo, assunto e prazo de resposta. Sem dados pessoais.",
-      "fonte": "CGU – Painel Resolveu? / Fala.BR",
-      "atualizado_em": "2026-11-19",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/ouvidoria.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/ouvidoria-anos.csv"
-        }
-      ],
-      "campos": {
-        "ano": "ano de registro",
-        "manifestacoes": "quantidade",
-        "mediana_dias_resposta": "mediana de dias até a resposta",
-        "pct_no_prazo": "% respondidas até a data-limite"
-      }
-    },
-    {
-      "identificador": "pessoal",
-      "titulo": "Folha de pagamento, diárias e passagens da PGE-AM (agregados)",
-      "descricao": "Totais mensais da folha (servidores, bruto, líquido) e de diárias e passagens. Sem identificação de servidores.",
-      "fonte": "Portal da Transparência do Governo do Estado do Amazonas (APIs de Remuneração e SCDP)",
-      "atualizado_em": "2026-11-14",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pessoal.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pessoal-folha.csv"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pessoal-diarias.csv"
-        }
-      ],
-      "campos": {
-        "mes": "AAAA-MM",
-        "servidores": "linhas na folha do mês",
-        "remuneracao_bruta": "R$",
-        "liquido": "R$"
-      }
-    },
-    {
-      "identificador": "estagiarios",
-      "titulo": "Estagiários e residentes jurídicos da PGE-AM",
-      "descricao": "Lista nominal mensal de estagiários (natureza 33903607) e residentes jurídicos (natureza 33903648) e o valor pago em bolsas por mês. Nomes já públicos nas listas de Acesso à Informação; sem CPF.",
-      "fonte": "Portal da Transparência do Governo do Estado do Amazonas (Despesas > Pagamentos, UG 011103)",
-      "atualizado_em": "2026-11-18",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estagiarios.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estagiarios-mensal.csv"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estagiarios-lista.csv"
-        }
-      ],
-      "campos": {
-        "categoria": "estagiario | residente",
-        "mes_referencia": "AAAA-MM",
-        "ordem": "posição na lista",
-        "nome": "favorecido"
-      }
-    },
-    {
-      "identificador": "contratacoes",
-      "titulo": "Contratos e licitações da PGE-AM e do FUNDPGE",
-      "descricao": "Contratos, processos de contratação e empenhos publicados no PNCP (Lei 14.133/2021).",
-      "fonte": "PNCP – Portal Nacional de Contratações Públicas",
-      "atualizado_em": "2026-11-23",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratacoes.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratos.csv"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/licitacoes.csv"
-        }
-      ],
-      "campos": {
-        "unidade": "PGE ou FUNDPGE",
-        "valor_global": "R$",
-        "modalidade": "modalidade de contratação",
-        "situacao": "situação no PNCP"
-      }
-    },
-    {
-      "identificador": "precedentes-lai",
-      "titulo": "Precedentes em recursos da Lei de Acesso à Informação",
-      "descricao": "Decisões recursais da PGE-AM e, como referência, decisões da CGU (3ª instância) e da CMRI (4ª instância) do Executivo federal.",
-      "fonte": "PGE-AM e CGU – Busca de Precedentes (dados abertos)",
-      "atualizado_em": "2026-11-23",
-      "periodicidade": "diária (quando a fonte publica)",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precedentes-lai.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precedentes-pge.csv"
-        }
-      ],
-      "campos": {
-        "numero": "número da decisão",
-        "instancia": "instância recursal",
-        "tema": "assunto",
-        "dispositivo": "fundamento legal",
-        "decisao": "resultado",
-        "ementa": "síntese"
-      }
-    },
-    {
-      "identificador": "despesas",
-      "titulo": "Despesas da PGE-AM e do FUNDPGE (execução orçamentária)",
-      "descricao": "Dotação, empenho, liquidação e pagamento por mês, elemento de despesa, programa e fonte. Apenas totais agregados.",
-      "fonte": "Portal da Transparência Fiscal do Amazonas (SEFAZ) — Execução Orçamentária",
-      "atualizado_em": "2026-11-15",
-      "periodicidade": "mensal (carga manual)",
-      "licenca": "https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/despesas.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/despesas-mensal.csv"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/despesas-elemento.csv"
-        }
-      ],
-      "campos": {
-        "empenhado": "R$ empenhado no mês",
-        "liquidado": "R$ liquidado no mês",
-        "pago": "R$ pago no mês",
-        "elemento_despesa": "natureza do gasto"
-      }
-    },
-    {
-      "identificador": "precos",
-      "titulo": "Pesquisa de preços de mercado (itens da Gerência de Material)",
-      "descricao": "Preços praticados em compras públicas para os itens acompanhados pela PGE, com estatística da IN 65/2021 (menor, mediana saneada e preço de referência).",
-      "fonte": "Compras.gov.br — Preços Praticados (dados abertos, SEGES/MGI)",
-      "atualizado_em": "2026-11-17",
-      "periodicidade": "diária",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precos.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precos-referencia.csv"
-        }
-      ],
-      "campos": {
-        "codigo_catalogo": "código CATMAT/CATSER",
-        "mediana_saneada": "mediana após saneamento (R$)",
-        "referencia": "preço de referência sugerido (R$)",
-        "metodo": "média ou mediana"
-      }
-    },
-    {
-      "identificador": "contratos",
-      "titulo": "Contratos e convênios — PGE e FUNDPGE (Portal SGC)",
-      "descricao": "Contratos, convênios, acordos e demais termos da PGE-AM e do FUNDPGE, com fornecedor, vigência, valor e situação (vigente/encerrado).",
-      "fonte": "Portal SGC — Sistema de Gestão de Contratos (SEFAZ-AM)",
-      "atualizado_em": "2026-11-23",
-      "periodicidade": "mensal",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratos.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratos.csv"
-        }
-      ],
-      "campos": {
-        "valor_atual": "valor global atualizado do termo (R$)",
-        "situacao": "vigente ou encerrado na data de referência"
-      }
-    },
-    {
-      "identificador": "convenios",
-      "titulo": "Transferências voluntárias de saída (convênios) — PGE e FUNDPGE",
-      "descricao": "Convênios e contratos de gestão em que a PGE-AM/FUNDPGE é concedente, com convenente, objeto, vigência e valor de repasse.",
-      "fonte": "sisconv — Transferências Voluntárias de Saída (SEFAZ-AM)",
-      "atualizado_em": "2026-11-23",
-      "periodicidade": "diária",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/convenios.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/convenios.csv"
-        }
-      ],
-      "campos": {
-        "plano_trabalho": "nº do plano de trabalho",
-        "valor_repasse": "valor do repasse (R$)",
-        "situacao": "vigente ou encerrado na data de referência"
-      }
-    },
-    {
-      "identificador": "pca",
-      "titulo": "Plano de Contratações Anual (PCA) — PGE e FUNDPGE",
-      "descricao": "Itens planejados no PCA da PGE-AM e do Fundo Especial (FUNDPGE), com código CATMAT/CATSER, unidade, quantidade e valor unitário estimado.",
-      "fonte": "PNCP — Portal Nacional de Contratações Públicas (Lei 14.133/2021)",
-      "atualizado_em": "2026-11-23",
-      "periodicidade": "anual",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pca.json"
-        },
-        {
-          "formato": "CSV",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pca.csv"
-        }
-      ],
-      "campos": {
-        "codigo_item": "código CATMAT (material) ou CATSER (serviço)",
-        "valor_unit_estimado": "valor unitário estimado (R$)",
-        "valor_total_estimado": "valor total estimado (R$)"
-      }
-    },
-    {
-      "identificador": "acervo-saj",
-      "titulo": "Acervo processual da PGE-AM — SAJ (dados agregados)",
-      "descricao": "Recorte agregado do acervo processual exportado do SAJ, com total de registros, grupos de distribuição e novos processos por ano. Não contém nomes, números processuais ou distribuição nominal por procurador.",
-      "fonte": "SAJ — exportação do acervo processual da PGE-AM",
-      "atualizado_em": null,
-      "periodicidade": "exportação manual; data-base a confirmar",
-      "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
-      "publicador": "Procuradoria Geral do Estado do Amazonas — Coordenadoria de Transparência e Ouvidoria",
-      "distribuicoes": [
-        {
-          "formato": "JSON",
-          "url": "https://eduardobritolm-netizen.github.io/eduardo/api/acervo-saj.json"
-        }
-      ],
-      "campos": {
-        "total_registros": "quantidade de registros no arquivo exportado",
-        "procuradores_distintos": "quantidade de procuradores distintos, sem identificação nominal",
-        "grupos": "contagem agregada por grupo de distribuição",
-        "novos_por_ano": "quantidade aproximada de novos processos por ano"
-      }
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/processual-classes.csv"
     }
-  ]
+   ],
+   "campos": {
+    "classe": "código interno da classe",
+    "nome": "nome da classe (TPU/CNJ)",
+    "ano": "ano de ajuizamento",
+    "processos_ajuizados": "quantidade"
+   }
+  },
+  {
+   "identificador": "processual-assuntos",
+   "titulo": "Assuntos mais frequentes por classe – TJAM",
+   "descricao": "Os doze assuntos (causas) mais frequentes de cada classe processual acompanhada no TJAM. Um processo pode ter mais de um assunto.",
+   "fonte": "CNJ – API Pública do DataJud",
+   "atualizado_em": "2026-12-03",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/processual-assuntos.csv"
+    }
+   ],
+   "campos": {
+    "classe": "código interno da classe",
+    "nome": "nome da classe",
+    "grupo": "grupo de classes do painel",
+    "assunto_codigo": "código do assunto (TPU/CNJ)",
+    "assunto": "nome do assunto",
+    "processos": "quantidade"
+   }
+  },
+  {
+   "identificador": "estado-parte",
+   "titulo": "Estado do Amazonas como parte – por órgão julgador e tribunal",
+   "descricao": "Processos pendentes em que o Estado é réu ou autor, por unidade do TJAM, e comparação com TRT11 e TRF1.",
+   "fonte": "CNJ – Painel Grandes Litigantes (transcrição)",
+   "atualizado_em": "2026-09-30",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estado-parte.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estado-parte-orgaos.csv"
+    }
+   ],
+   "campos": {
+    "orgao_julgador": "unidade judiciária",
+    "grau": "grau de jurisdição",
+    "estado_reu": "pendentes com o Estado no polo passivo",
+    "estado_autor": "pendentes com o Estado no polo ativo"
+   }
+  },
+  {
+   "identificador": "ouvidoria",
+   "titulo": "Manifestações de ouvidoria da PGE-AM",
+   "descricao": "Manifestações recebidas pela PGE no Fala.BR, agregadas por ano, tipo, assunto e prazo de resposta. Sem dados pessoais.",
+   "fonte": "CGU – Painel Resolveu? / Fala.BR",
+   "atualizado_em": "2026-11-19",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/ouvidoria.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/ouvidoria-anos.csv"
+    }
+   ],
+   "campos": {
+    "ano": "ano de registro",
+    "manifestacoes": "quantidade",
+    "mediana_dias_resposta": "mediana de dias até a resposta",
+    "pct_no_prazo": "% respondidas até a data-limite"
+   }
+  },
+  {
+   "identificador": "pessoal",
+   "titulo": "Folha de pagamento, diárias e passagens da PGE-AM (agregados)",
+   "descricao": "Totais mensais da folha (servidores, bruto, líquido) e de diárias e passagens. Sem identificação de servidores.",
+   "fonte": "Portal da Transparência do Governo do Estado do Amazonas (APIs de Remuneração e SCDP)",
+   "atualizado_em": "2026-11-14",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pessoal.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pessoal-folha.csv"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pessoal-diarias.csv"
+    }
+   ],
+   "campos": {
+    "mes": "AAAA-MM",
+    "servidores": "linhas na folha do mês",
+    "remuneracao_bruta": "R$",
+    "liquido": "R$"
+   }
+  },
+  {
+   "identificador": "estagiarios",
+   "titulo": "Estagiários e residentes jurídicos da PGE-AM",
+   "descricao": "Lista nominal mensal de estagiários (natureza 33903607) e residentes jurídicos (natureza 33903648) e o valor pago em bolsas por mês. Nomes já públicos nas listas de Acesso à Informação; sem CPF.",
+   "fonte": "Portal da Transparência do Governo do Estado do Amazonas (Despesas > Pagamentos, UG 011103)",
+   "atualizado_em": "2026-11-18",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estagiarios.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estagiarios-mensal.csv"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/estagiarios-lista.csv"
+    }
+   ],
+   "campos": {
+    "categoria": "estagiario | residente",
+    "mes_referencia": "AAAA-MM",
+    "ordem": "posição na lista",
+    "nome": "favorecido"
+   }
+  },
+  {
+   "identificador": "contratacoes",
+   "titulo": "Contratos e licitações da PGE-AM e do FUNDPGE",
+   "descricao": "Contratos, processos de contratação e empenhos publicados no PNCP (Lei 14.133/2021).",
+   "fonte": "PNCP – Portal Nacional de Contratações Públicas",
+   "atualizado_em": "2026-11-23",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratacoes.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratos.csv"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/licitacoes.csv"
+    }
+   ],
+   "campos": {
+    "unidade": "PGE ou FUNDPGE",
+    "valor_global": "R$",
+    "modalidade": "modalidade de contratação",
+    "situacao": "situação no PNCP"
+   }
+  },
+  {
+   "identificador": "precedentes-lai",
+   "titulo": "Precedentes em recursos da Lei de Acesso à Informação",
+   "descricao": "Decisões recursais da PGE-AM e, como referência, decisões da CGU (3ª instância) e da CMRI (4ª instância) do Executivo federal.",
+   "fonte": "PGE-AM e CGU – Busca de Precedentes (dados abertos)",
+   "atualizado_em": "2026-11-23",
+   "periodicidade": "diária (quando a fonte publica)",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precedentes-lai.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precedentes-pge.csv"
+    }
+   ],
+   "campos": {
+    "numero": "número da decisão",
+    "instancia": "instância recursal",
+    "tema": "assunto",
+    "dispositivo": "fundamento legal",
+    "decisao": "resultado",
+    "ementa": "síntese"
+   }
+  },
+  {
+   "identificador": "despesas",
+   "titulo": "Despesas da PGE-AM e do FUNDPGE (execução orçamentária)",
+   "descricao": "Dotação, empenho, liquidação e pagamento por mês, elemento de despesa, programa e fonte. Apenas totais agregados.",
+   "fonte": "Portal da Transparência Fiscal do Amazonas (SEFAZ) — Execução Orçamentária",
+   "atualizado_em": "2026-11-15",
+   "periodicidade": "mensal (carga manual)",
+   "licenca": "https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/despesas.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/despesas-mensal.csv"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/despesas-elemento.csv"
+    }
+   ],
+   "campos": {
+    "empenhado": "R$ empenhado no mês",
+    "liquidado": "R$ liquidado no mês",
+    "pago": "R$ pago no mês",
+    "elemento_despesa": "natureza do gasto"
+   }
+  },
+  {
+   "identificador": "precos",
+   "titulo": "Pesquisa de preços de mercado (itens da Gerência de Material)",
+   "descricao": "Preços praticados em compras públicas para os itens acompanhados pela PGE, com estatística da IN 65/2021 (menor, mediana saneada e preço de referência).",
+   "fonte": "Compras.gov.br — Preços Praticados (dados abertos, SEGES/MGI)",
+   "atualizado_em": "2026-11-17",
+   "periodicidade": "diária",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precos.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/precos-referencia.csv"
+    }
+   ],
+   "campos": {
+    "codigo_catalogo": "código CATMAT/CATSER",
+    "mediana_saneada": "mediana após saneamento (R$)",
+    "referencia": "preço de referência sugerido (R$)",
+    "metodo": "média ou mediana"
+   }
+  },
+  {
+   "identificador": "contratos",
+   "titulo": "Contratos e convênios — PGE e FUNDPGE (Portal SGC)",
+   "descricao": "Contratos, convênios, acordos e demais termos da PGE-AM e do FUNDPGE, com fornecedor, vigência, valor e situação (vigente/encerrado).",
+   "fonte": "Portal SGC — Sistema de Gestão de Contratos (SEFAZ-AM)",
+   "atualizado_em": "2026-11-23",
+   "periodicidade": "mensal",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratos.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/contratos.csv"
+    }
+   ],
+   "campos": {
+    "valor_atual": "valor global atualizado do termo (R$)",
+    "situacao": "vigente ou encerrado na data de referência"
+   }
+  },
+  {
+   "identificador": "convenios",
+   "titulo": "Transferências voluntárias de saída (convênios) — PGE e FUNDPGE",
+   "descricao": "Convênios e contratos de gestão em que a PGE-AM/FUNDPGE é concedente, com convenente, objeto, vigência e valor de repasse.",
+   "fonte": "sisconv — Transferências Voluntárias de Saída (SEFAZ-AM)",
+   "atualizado_em": "2026-11-23",
+   "periodicidade": "diária",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/convenios.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/convenios.csv"
+    }
+   ],
+   "campos": {
+    "plano_trabalho": "nº do plano de trabalho",
+    "valor_repasse": "valor do repasse (R$)",
+    "situacao": "vigente ou encerrado na data de referência"
+   }
+  },
+  {
+   "identificador": "pca",
+   "titulo": "Plano de Contratações Anual (PCA) — PGE e FUNDPGE",
+   "descricao": "Itens planejados no PCA da PGE-AM e do Fundo Especial (FUNDPGE), com código CATMAT/CATSER, unidade, quantidade e valor unitário estimado.",
+   "fonte": "PNCP — Portal Nacional de Contratações Públicas (Lei 14.133/2021)",
+   "atualizado_em": "2026-11-23",
+   "periodicidade": "anual",
+   "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+   "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
+   "distribuicoes": [
+    {
+     "formato": "JSON",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pca.json"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://eduardobritolm-netizen.github.io/eduardo/api/pca.csv"
+    }
+   ],
+   "campos": {
+    "codigo_item": "código CATMAT (material) ou CATSER (serviço)",
+    "valor_unit_estimado": "valor unitário estimado (R$)",
+    "valor_total_estimado": "valor total estimado (R$)"
+   }
+  }
+ ]
 }

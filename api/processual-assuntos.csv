@@ -275,6 +275,18 @@ c172;Embargos à Execução;Cumprimento, precatórios e execução;7703;Pagament
 c172;Embargos à Execução;Cumprimento, precatórios e execução;9607;Contratos Bancários;204
 c172;Embargos à Execução;Cumprimento, precatórios e execução;6017;Dívida Ativa (Execução Fiscal);192
 c172;Embargos à Execução;Cumprimento, precatórios e execução;11974;Cláusulas Abusivas;116
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;9196;Liminar ;5133
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;9575;Sustação de Protesto;109
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;10671;Obrigação de Fazer / Não Fazer;100
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;12416;Tutela de Urgência;73
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;9532;Caução;62
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;10677;Busca e Apreensão;44
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;7737;Cancelamento de Protesto;36
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;7780;Indenização por Dano Material;33
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;13085;Bloqueio / Desbloqueio de Valores ;26
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;9600;Transporte de Pessoas;22
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;8961;Antecipação de Tutela / Tutela Específica;21
+c183;Cautelar Inominada;Tutelas, cautelares e suspensões;13319;Tutela Inibitória (Obrigação de Fazer e Não Fazer) ;21
 c157;Cumprimento Provisório de Sentença;Cumprimento, precatórios e execução;10671;Obrigação de Fazer / Não Fazer;814
 c157;Cumprimento Provisório de Sentença;Cumprimento, precatórios e execução;7780;Indenização por Dano Material;555
 c157;Cumprimento Provisório de Sentença;Cumprimento, precatórios e execução;9047;Efeitos;288
@@ -311,3 +323,15 @@ c1265;Precatório;Cumprimento, precatórios e execução;9996;Acidente de Trâns
 c1265;Precatório;Cumprimento, precatórios e execução;10305;Gratificações de Atividade;2
 c1265;Precatório;Cumprimento, precatórios e execução;10441;Acidente de Trânsito;2
 c1265;Precatório;Cumprimento, precatórios e execução;1855;Indenizaçao por Dano Moral;1
+c32;Consignação em Pagamento;Outras classes cíveis;7704;Pagamento em Consignação;3204
+c32;Consignação em Pagamento;Outras classes cíveis;4841;Quitação;79
+c32;Consignação em Pagamento;Outras classes cíveis;7703;Pagamento;71
+c32;Consignação em Pagamento;Outras classes cíveis;4703;Defeito, nulidade ou anulação;40
+c32;Consignação em Pagamento;Outras classes cíveis;7698;Perdas e Danos;22
+c32;Consignação em Pagamento;Outras classes cíveis;4842;Reajuste de Prestações;20
+c32;Consignação em Pagamento;Outras classes cíveis;10462;Condomínio;20
+c32;Consignação em Pagamento;Outras classes cíveis;4442;Restituição / Indenização de Despesa;17
+c32;Consignação em Pagamento;Outras classes cíveis;9607;Contratos Bancários;16
+c32;Consignação em Pagamento;Outras classes cíveis;9196;Liminar ;13
+c32;Consignação em Pagamento;Outras classes cíveis;10671;Obrigação de Fazer / Não Fazer;13
+c32;Consignação em Pagamento;Outras classes cíveis;12416;Tutela de Urgência;13
