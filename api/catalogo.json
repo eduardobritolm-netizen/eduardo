@@ -110,7 +110,7 @@
    "titulo": "Folha de pagamento, diárias e passagens da PGE-AM (agregados)",
    "descricao": "Totais mensais da folha (servidores, bruto, líquido) e de diárias e passagens. Sem identificação de servidores.",
    "fonte": "Portal da Transparência do Governo do Estado do Amazonas (APIs de Remuneração e SCDP)",
-   "atualizado_em": "2026-11-14",
+   "atualizado_em": "2026-12-03",
    "periodicidade": "diária (quando a fonte publica)",
    "licenca": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
    "publicador": "Procuradoria Geral do Estado do Amazonas – Coordenadoria de Transparência e Ouvidoria",
