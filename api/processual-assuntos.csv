@@ -299,6 +299,18 @@ c157;Cumprimento Provisório de Sentença;Cumprimento, precatórios e execução
 c157;Cumprimento Provisório de Sentença;Cumprimento, precatórios e execução;10686;Multa Cominatória / Astreintes;115
 c157;Cumprimento Provisório de Sentença;Cumprimento, precatórios e execução;4703;Defeito, nulidade ou anulação;106
 c157;Cumprimento Provisório de Sentença;Cumprimento, precatórios e execução;10334;Promoção;100
+c49;Usucapião;Posse, propriedade e desapropriação;10458;Usucapião Extraordinária;1822
+c49;Usucapião;Posse, propriedade e desapropriação;10455;Aquisição;986
+c49;Usucapião;Posse, propriedade e desapropriação;10457;Usucapião Especial (Constitucional);854
+c49;Usucapião;Posse, propriedade e desapropriação;10459;Usucapião Ordinária;530
+c49;Usucapião;Posse, propriedade e desapropriação;10500;Usucapião da L 6.969/1981;128
+c49;Usucapião;Posse, propriedade e desapropriação;10447;Aquisição;58
+c49;Usucapião;Posse, propriedade e desapropriação;11980;Usucapião Conjugal;23
+c49;Usucapião;Posse, propriedade e desapropriação;10460;Usucapião Especial Coletiva;21
+c49;Usucapião;Posse, propriedade e desapropriação;11947;Idoso;19
+c49;Usucapião;Posse, propriedade e desapropriação;12935;Bem de Família Legal;14
+c49;Usucapião;Posse, propriedade e desapropriação;10487;Habitação;8
+c49;Usucapião;Posse, propriedade e desapropriação;10452;Reivindicação;7
 c12135;Tutela Antecipada Antecedente;Tutelas, cautelares e suspensões;10671;Obrigação de Fazer / Não Fazer;750
 c12135;Tutela Antecipada Antecedente;Tutelas, cautelares e suspensões;11811;Práticas Abusivas;382
 c12135;Tutela Antecipada Antecedente;Tutelas, cautelares e suspensões;12416;Tutela de Urgência;253
@@ -335,3 +347,63 @@ c32;Consignação em Pagamento;Outras classes cíveis;9607;Contratos Bancários;
 c32;Consignação em Pagamento;Outras classes cíveis;9196;Liminar ;13
 c32;Consignação em Pagamento;Outras classes cíveis;10671;Obrigação de Fazer / Não Fazer;13
 c32;Consignação em Pagamento;Outras classes cíveis;12416;Tutela de Urgência;13
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;10671;Obrigação de Fazer / Não Fazer;402
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;7780;Indenização por Dano Material;163
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;7698;Perdas e Danos;133
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;4703;Defeito, nulidade ou anulação;127
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;11811;Práticas Abusivas;82
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;12354;Perturbação da tranquilidade;80
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;7768;Rescisão do contrato e devolução do dinheiro;71
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;4993;Recuperação judicial e Falência;65
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;12489;Tratamento médico-hospitalar;65
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;7775;Serviços Hospitalares;63
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;7703;Pagamento;62
+c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;6226;Inclusão Indevida em Cadastro de Inadimplentes;60
+c206;Agravo Regimental Cível;Recursos;9519;Benefício de Ordem;949
+c206;Agravo Regimental Cível;Recursos;9149;Valor da Execução / Cálculo / Atualização;443
+c206;Agravo Regimental Cível;Recursos;9047;Efeitos;192
+c206;Agravo Regimental Cível;Recursos;7780;Indenização por Dano Material;147
+c206;Agravo Regimental Cível;Recursos;6017;Dívida Ativa (Execução Fiscal);139
+c206;Agravo Regimental Cível;Recursos;7772;Cartão de Crédito;109
+c206;Agravo Regimental Cível;Recursos;9196;Liminar ;107
+c206;Agravo Regimental Cível;Recursos;4703;Defeito, nulidade ou anulação;85
+c206;Agravo Regimental Cível;Recursos;8986;Erro de Procedimento;76
+c206;Agravo Regimental Cível;Recursos;9607;Contratos Bancários;47
+c206;Agravo Regimental Cível;Recursos;9582;Alienação Fiduciária;39
+c206;Agravo Regimental Cível;Recursos;10671;Obrigação de Fazer / Não Fazer;34
+c199;Remessa Necessária Cível;Recursos;7703;Pagamento;277
+c199;Remessa Necessária Cível;Recursos;10671;Obrigação de Fazer / Não Fazer;223
+c199;Remessa Necessária Cível;Recursos;10666;Regularidade Formal;204
+c199;Remessa Necessária Cível;Recursos;9047;Efeitos;153
+c199;Remessa Necessária Cível;Recursos;9196;Liminar ;135
+c199;Remessa Necessária Cível;Recursos;8961;Antecipação de Tutela / Tutela Específica;121
+c199;Remessa Necessária Cível;Recursos;10342;Reajuste de Remuneração, Soldo, Proventos ou Pensão;97
+c199;Remessa Necessária Cível;Recursos;7757;Auxílio-Doença Acidentário;89
+c199;Remessa Necessária Cível;Recursos;7698;Perdas e Danos;82
+c199;Remessa Necessária Cível;Recursos;6095;Aposentadoria por Incapacidade Permanente;73
+c199;Remessa Necessária Cível;Recursos;10239;Nomeação;58
+c199;Remessa Necessária Cível;Recursos;10372;Inscrição / Documentação;58
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;9607;Contratos Bancários;365
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;10671;Obrigação de Fazer / Não Fazer;200
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;9582;Alienação Fiduciária;137
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;7703;Pagamento;107
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;4703;Defeito, nulidade ou anulação;89
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;11811;Práticas Abusivas;88
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;9596;Prestação de Serviços;81
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;7780;Indenização por Dano Material;71
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;7698;Perdas e Danos;67
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;7687;Inventário e Partilha;56
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;4993;Recuperação judicial e Falência;53
+c228;Exibição de Documento ou Coisa Cível;Outras classes cíveis;11810;Dever de Informação;48
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;8829;Competência ;590
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;9047;Efeitos;543
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;9196;Liminar ;198
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;8828;Jurisdição e Competência;130
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;10671;Obrigação de Fazer / Não Fazer;113
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;12965;Conflito de Competência ;86
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;10654;Competência da Justiça Estadual;69
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;7780;Indenização por Dano Material;68
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;7698;Perdas e Danos;55
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;4703;Defeito, nulidade ou anulação;54
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;8986;Erro de Procedimento;51
+c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;4957;Requisitos;42

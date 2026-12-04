@@ -299,6 +299,18 @@ c157;Cumprimento Provisório de Sentença;2023;826
 c157;Cumprimento Provisório de Sentença;2024;880
 c157;Cumprimento Provisório de Sentença;2025;566
 c157;Cumprimento Provisório de Sentença;2026;504
+c49;Usucapião;2015;26
+c49;Usucapião;2016;44
+c49;Usucapião;2017;196
+c49;Usucapião;2018;63
+c49;Usucapião;2019;60
+c49;Usucapião;2020;63
+c49;Usucapião;2021;54
+c49;Usucapião;2022;49
+c49;Usucapião;2023;244
+c49;Usucapião;2024;1508
+c49;Usucapião;2025;283
+c49;Usucapião;2026;585
 c12135;Tutela Antecipada Antecedente;2015;0
 c12135;Tutela Antecipada Antecedente;2016;0
 c12135;Tutela Antecipada Antecedente;2017;7
@@ -335,3 +347,63 @@ c32;Consignação em Pagamento;2023;91
 c32;Consignação em Pagamento;2024;137
 c32;Consignação em Pagamento;2025;74
 c32;Consignação em Pagamento;2026;87
+c10980;Cumprimento Provisório de Decisão;2015;71
+c10980;Cumprimento Provisório de Decisão;2016;85
+c10980;Cumprimento Provisório de Decisão;2017;119
+c10980;Cumprimento Provisório de Decisão;2018;212
+c10980;Cumprimento Provisório de Decisão;2019;334
+c10980;Cumprimento Provisório de Decisão;2020;573
+c10980;Cumprimento Provisório de Decisão;2021;500
+c10980;Cumprimento Provisório de Decisão;2022;367
+c10980;Cumprimento Provisório de Decisão;2023;437
+c10980;Cumprimento Provisório de Decisão;2024;315
+c10980;Cumprimento Provisório de Decisão;2025;124
+c10980;Cumprimento Provisório de Decisão;2026;162
+c206;Agravo Regimental Cível;2015;142
+c206;Agravo Regimental Cível;2016;108
+c206;Agravo Regimental Cível;2017;111
+c206;Agravo Regimental Cível;2018;109
+c206;Agravo Regimental Cível;2019;39
+c206;Agravo Regimental Cível;2020;46
+c206;Agravo Regimental Cível;2021;68
+c206;Agravo Regimental Cível;2022;63
+c206;Agravo Regimental Cível;2023;174
+c206;Agravo Regimental Cível;2024;394
+c206;Agravo Regimental Cível;2025;20
+c206;Agravo Regimental Cível;2026;4
+c199;Remessa Necessária Cível;2015;53
+c199;Remessa Necessária Cível;2016;76
+c199;Remessa Necessária Cível;2017;103
+c199;Remessa Necessária Cível;2018;166
+c199;Remessa Necessária Cível;2019;176
+c199;Remessa Necessária Cível;2020;299
+c199;Remessa Necessária Cível;2021;347
+c199;Remessa Necessária Cível;2022;308
+c199;Remessa Necessária Cível;2023;280
+c199;Remessa Necessária Cível;2024;281
+c199;Remessa Necessária Cível;2025;412
+c199;Remessa Necessária Cível;2026;204
+c228;Exibição de Documento ou Coisa Cível;2015;15
+c228;Exibição de Documento ou Coisa Cível;2016;45
+c228;Exibição de Documento ou Coisa Cível;2017;44
+c228;Exibição de Documento ou Coisa Cível;2018;97
+c228;Exibição de Documento ou Coisa Cível;2019;183
+c228;Exibição de Documento ou Coisa Cível;2020;280
+c228;Exibição de Documento ou Coisa Cível;2021;1086
+c228;Exibição de Documento ou Coisa Cível;2022;100
+c228;Exibição de Documento ou Coisa Cível;2023;92
+c228;Exibição de Documento ou Coisa Cível;2024;109
+c228;Exibição de Documento ou Coisa Cível;2025;150
+c228;Exibição de Documento ou Coisa Cível;2026;440
+c221;Conflito de competência cível;2015;132
+c221;Conflito de competência cível;2016;136
+c221;Conflito de competência cível;2017;133
+c221;Conflito de competência cível;2018;172
+c221;Conflito de competência cível;2019;130
+c221;Conflito de competência cível;2020;136
+c221;Conflito de competência cível;2021;215
+c221;Conflito de competência cível;2022;198
+c221;Conflito de competência cível;2023;344
+c221;Conflito de competência cível;2024;365
+c221;Conflito de competência cível;2025;211
+c221;Conflito de competência cível;2026;184
