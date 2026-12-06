@@ -359,6 +359,18 @@ c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execuçã
 c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;7775;Serviços Hospitalares;63
 c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;7703;Pagamento;62
 c10980;Cumprimento Provisório de Decisão;Cumprimento, precatórios e execução;6226;Inclusão Indevida em Cadastro de Inadimplentes;60
+c37;Embargos de Terceiro Cível;Outras classes cíveis;7780;Indenização por Dano Material;897
+c37;Embargos de Terceiro Cível;Outras classes cíveis;9163;Penhora / Depósito/ Avaliação ;430
+c37;Embargos de Terceiro Cível;Outras classes cíveis;10671;Obrigação de Fazer / Não Fazer;421
+c37;Embargos de Terceiro Cível;Outras classes cíveis;9518;Efeito Suspensivo / Impugnação / Embargos à Execução;257
+c37;Embargos de Terceiro Cível;Outras classes cíveis;10445;Esbulho / Turbação / Ameaça;248
+c37;Embargos de Terceiro Cível;Outras classes cíveis;13150;Embargos de Terceiro ;145
+c37;Embargos de Terceiro Cível;Outras classes cíveis;4703;Defeito, nulidade ou anulação;140
+c37;Embargos de Terceiro Cível;Outras classes cíveis;6017;Dívida Ativa (Execução Fiscal);71
+c37;Embargos de Terceiro Cível;Outras classes cíveis;10447;Aquisição;63
+c37;Embargos de Terceiro Cível;Outras classes cíveis;9414;Extinção da Execução;46
+c37;Embargos de Terceiro Cível;Outras classes cíveis;10444;Posse;44
+c37;Embargos de Terceiro Cível;Outras classes cíveis;7661;Bem de Família (Voluntário);41
 c206;Agravo Regimental Cível;Recursos;9519;Benefício de Ordem;949
 c206;Agravo Regimental Cível;Recursos;9149;Valor da Execução / Cálculo / Atualização;443
 c206;Agravo Regimental Cível;Recursos;9047;Efeitos;192
@@ -407,3 +419,15 @@ c221;Conflito de competência cível;Controle de constitucionalidade e incidente
 c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;4703;Defeito, nulidade ou anulação;54
 c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;8986;Erro de Procedimento;51
 c221;Conflito de competência cível;Controle de constitucionalidade e incidentes;4957;Requisitos;42
+c236;Oposição;Outras classes cíveis;7780;Indenização por Dano Material;1384
+c236;Oposição;Outras classes cíveis;9518;Efeito Suspensivo / Impugnação / Embargos à Execução;283
+c236;Oposição;Outras classes cíveis;6109;Incapacidade Laborativa Permanente;78
+c236;Oposição;Outras classes cíveis;10671;Obrigação de Fazer / Não Fazer;78
+c236;Oposição;Outras classes cíveis;8961;Antecipação de Tutela / Tutela Específica;61
+c236;Oposição;Outras classes cíveis;9047;Efeitos;54
+c236;Oposição;Outras classes cíveis;4993;Recuperação judicial e Falência;49
+c236;Oposição;Outras classes cíveis;6017;Dívida Ativa (Execução Fiscal);43
+c236;Oposição;Outras classes cíveis;10445;Esbulho / Turbação / Ameaça;28
+c236;Oposição;Outras classes cíveis;6101;Auxílio por Incapacidade Temporária;27
+c236;Oposição;Outras classes cíveis;7757;Auxílio-Doença Acidentário;25
+c236;Oposição;Outras classes cíveis;6095;Aposentadoria por Incapacidade Permanente;21
